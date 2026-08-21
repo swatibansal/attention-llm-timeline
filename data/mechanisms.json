@@ -35,7 +35,7 @@
     },
     {
       "id": "memory-strikes-back",
-      "years": "2024",
+      "years": "2023-2024",
       "title": "Act V - Memory strikes back",
       "story": "Serving frontier models at scale makes KV cache the dominant cost again. DeepSeek's MLA compresses the cache into a low-rank latent and pays for V2/V3/R1's price war. Meanwhile the linear-attention line revives: the 2021 delta rule gets parallelized (June), then gated (December), and becomes good enough to hybridize with full attention. Second time the field asks for its memory back - but now it keeps a few exact layers as insurance."
     },
@@ -154,6 +154,31 @@
         "In head-to-head practice it beat learned PE by little; both lost the long-context era."
       ],
       "pickWhen": "Pedagogy and small models. Its real legacy is conceptual: think of position as frequencies - the whole 2023 RoPE-stretching industry manipulates exactly these frequencies."
+    },
+    {
+      "id": "transformer-xl",
+      "name": "Transformer-XL (segment recurrence + relative positions)",
+      "family": "position",
+      "era": "first-bill",
+      "date": "2019-01-09",
+      "dateSourceType": "arxiv-v1",
+      "dateNote": "Promoted from the footnotes 2026-08-20 after direct verification on the rendered arXiv abstract page: '[Submitted on 9 Jan 2019]'.",
+      "paper": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context (Dai, Yang, Yang, Carbonell, Le, Salakhutdinov)",
+      "link": "https://arxiv.org/abs/1901.02860",
+      "problem": "Vanilla Transformers train on fixed-length segments in isolation: nothing flows across segment boundaries, and absolute positions are meaningless when every segment restarts counting from zero.",
+      "how": "Cache the previous segment's hidden states and let the current segment attend into them (recurrence over segments, gradients stopped at the boundary), and score attention by query-key distance instead of absolute coordinates - relative positional encoding, so cached states stay valid wherever the window has moved.",
+      "visual": "Two text segments side by side; attention arrows from segment 2 reaching back into segment 1's cached, frozen states; a relative-distance ruler replacing absolute position indices.",
+      "pros": [
+        "Dependencies learned ~450% longer than vanilla Transformers by attending into cached previous segments - context beyond the training window, in January 2019.",
+        "First mainstream relative positional encoding in a Transformer LM - the conceptual door RoPE and ALiBi later walked through.",
+        "The segment-state cache prefigures the modern view of the past as reusable memory (and the recurrence theme the linear line revived)."
+      ],
+      "cons": [
+        "Cached states are frozen (no gradients flow into them), so cross-segment learning is shallower than true end-to-end attention.",
+        "It extends context, it does not shrink the bill: memory grows with the cache, and attention over it is still quadratic in the window.",
+        "Its specific relative-PE parameterization was complex and lost the ecosystem to simpler successors (RoPE, ALiBi)."
+      ],
+      "pickWhen": "Historical bridge - pick its ideas, not the architecture. On this timeline it marks the moment position went relative and the past became a cache, months before the first sparsity paper."
     },
     {
       "id": "sparse-transformer",
@@ -499,6 +524,31 @@
       "pickWhen": "Unbounded dialogue or log streams on a fixed memory budget where recent context is what matters. Wrong wherever the task might ask about the evicted middle."
     },
     {
+      "id": "mamba",
+      "name": "Mamba (selective state spaces)",
+      "family": "linear",
+      "era": "memory-strikes-back",
+      "date": "2023-12-01",
+      "dateSourceType": "arxiv-v1",
+      "dateNote": "Promoted from the footnotes 2026-08-20 after direct verification on the rendered arXiv abstract page: '[Submitted on 1 Dec 2023]'. Not an attention mechanism - included as the non-attention rival whose pressure shaped the linear-attention revival.",
+      "paper": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu, Dao)",
+      "link": "https://arxiv.org/abs/2312.00752",
+      "problem": "State-space models were fast but content-blind: fixed dynamics process every token identically, so they cannot decide what to remember based on what the input says - the thing attention does natively.",
+      "how": "Make the SSM parameters functions of the input (selectivity): each token modulates how the recurrent state writes and forgets, computed with a hardware-aware parallel scan. Linear time, constant-size state, no attention anywhere in the stack.",
+      "visual": "A recurrent state whose write/forget dials visibly move per token (selectivity), next to a fixed-dial SSM that treats every token the same; throughput bar vs a Transformer at long length.",
+      "pros": [
+        "First attention-free architecture to credibly match Transformer quality at ~3B scale, with ~5x generation throughput and linear scaling to million-length sequences.",
+        "Selectivity gave recurrent models content-dependent memory - the same capability the delta rule pursued inside the linear-attention frame.",
+        "Its pressure legitimized the 2024 linear revival: DeltaNet papers benchmark against it, and Gated DeltaNet explicitly imports Mamba2's gate."
+      ],
+      "cons": [
+        "Same fixed-state ceiling as linear attention: precise long-range retrieval trails exact attention - the reason production stacks hybridize rather than convert.",
+        "Custom scan kernels and a new parallelization idiom; far less turnkey than the transformer ecosystem it challenged.",
+        "Pure-Mamba LLMs stayed niche: the ideas won (gating, selectivity, hybrids), the architecture itself largely did not."
+      ],
+      "pickWhen": "Throughput-bound long-sequence work (audio, DNA, logs) - or as the intellectual pressure behind the hybrids you actually deploy. On this timeline it is the outside rival that made linear memory respectable again."
+    },
+    {
       "id": "mla",
       "name": "Multi-head Latent Attention (MLA)",
       "family": "kv",
@@ -595,6 +645,31 @@
       "pickWhen": "Pretraining a new long-context model with the budget to own its architecture. Wrong for extending an existing checkpoint - that is DSA's slot, seven months later."
     },
     {
+      "id": "qwen3-next",
+      "name": "Qwen3-Next (production hybrid stack)",
+      "family": "linear",
+      "era": "learned-selection",
+      "date": "2025-09-11",
+      "dateSourceType": "release",
+      "dateNote": "FLAG: not an arXiv paper. Date is the official Qwen3-Next-80B-A3B announcement (Alibaba Qwen on X, 11 Sep 2025 17:50 UTC, decoded from the post's snowflake ID; Hugging Face model cards and vLLM support landed the same day). Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.",
+      "paper": "Qwen3-Next-80B-A3B release (Alibaba Qwen) - hybrid Gated DeltaNet + gated full attention",
+      "link": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "problem": "Every mechanism on this timeline is a trade-off: linear layers forget, exact layers cost. A lab shipping a frontier open model has to commit to one answer at scale.",
+      "how": "Commit to both, on a budget: the stack repeats 3 Gated DeltaNet layers (flat memory, linear cost) then 1 gated full-attention layer (exact retrieval), 12 times over, plus high-sparsity MoE (80B parameters, ~3B active per token). Attention stops being an architecture identity and becomes a per-layer allocation.",
+      "visual": "A 48-layer stack rendered as repeating [linear, linear, linear, EXACT] blocks; KV-cache and quality bars versus all-linear and all-exact baselines.",
+      "pros": [
+        "This timeline's extrapolation shipped as a product: ~10x cheaper training and ~10x faster long-context inference than the dense Qwen3-32B it succeeded, at comparable-or-better quality.",
+        "Validated Gated DeltaNet at production scale nine months after the paper - the launch-to-adoption gap, collapsing.",
+        "Native 262K context, affordable precisely because three quarters of the layers hold no growing KV cache."
+      ],
+      "cons": [
+        "The exact layers remain the retrieval bottleneck; the 3:1 ratio is an empirical bet, not a solved science.",
+        "Serving requires a hybrid KV-cache manager plus custom linear-attention kernels - the operational complexity moved into the inference stack.",
+        "A release, not a paper: architecture details live in model cards and blog posts, with systematic reports arriving only months later."
+      ],
+      "pickWhen": "Choosing (or designing) a 2025-26 open model for long contexts on a budget. The hybrid per-layer allocation is the field's current working answer to this timeline's whole question."
+    },
+    {
       "id": "dsa",
       "name": "DeepSeek Sparse Attention (DSA)",
       "family": "sparsity",
@@ -635,10 +710,10 @@
       "pros": [
         "Massive extension multiples from short training - the 'train short, stretch long' economics the whole timeline was reaching for (frontier-length pretraining costs billions; this sidesteps it).",
         "Reframes the field's oldest assumption: explicit positional encoding may be a training aid, not an inference necessity - the position arc's most elegant possible ending.",
-        "Cheap: no long-context pretraining, only short recalibration; independently reproduced at model scale."
+        "Cheap: no long-context pretraining, only short recalibration; official code and 7B checkpoints are public."
       ],
       "cons": [
-        "Weeks old at timeline-time (Dec 2025): limited third-party validation, unknown scaling behavior, unmapped task coverage - early-adopter risk is the honest headline con.",
+        "Young (Dec 2025): as of Aug 2026 the official code and checkpoints are public but no independent replication has been published - early-adopter risk is still the honest headline con.",
         "The removal transition is delicate: skip the low-LR annealing and the loss spike does not recover.",
         "Implicit position is weaker than explicit at fine-grained order sensitivity; tasks that hinge on exact token order need auditing."
       ],
@@ -646,14 +721,12 @@
     }
   ],
   "alsoNotable": {
-    "note": "Candidates the app may add later. Dates below are NOT yet verified to the day against primary sources - verify before promoting any of these onto the main timeline.",
+    "note": "Candidates the app may add later. Dates below are NOT yet verified to the day against primary sources - verify before promoting any of these onto the main timeline. (Transformer-XL, Mamba, and Qwen3-Next were promoted to the timeline on 2026-08-20 after date verification.)",
     "items": [
       "Reformer / LSH attention (Kitaev et al., ~Jan 2020, arXiv 2001.04451)",
       "Performer / FAVOR+ random features (Choromanski et al., ~Sep-Oct 2020, arXiv 2009.14794)",
       "BigBird global+window+random sparsity (Zaheer et al., ~Jul 2020, arXiv 2007.14062)",
-      "Transformer-XL relative positions + segment recurrence (Dai et al., ~Jan 2019, arXiv 1901.02860)",
-      "Mamba / Mamba2 selective state spaces (Gu & Dao, ~Dec 2023 / May 2024) - the non-attention rival that pressured the linear line",
-      "Qwen3-Next-style production hybrids (Gated DeltaNet + gated full attention, ~Sep 2025) - the 'what comes next' exhibit"
+      "Mamba2 / state-space duality (Gu & Dao, ~May 2024, arXiv 2405.21060) - the follow-up whose gate Gated DeltaNet imports"
     ]
   }
 }

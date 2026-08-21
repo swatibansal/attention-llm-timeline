@@ -22,6 +22,10 @@ window.PLAIN_EXPLANATIONS = {
       "analogy": "A clock with many hands — some spin fast, some crawl. Each position in the sentence is a unique snapshot of all the hand angles. Any position, even one far beyond training, still has a well-defined reading.",
       "example": "Position 10 and position 11 differ mostly in the fast hands; position 10 and position 1,000 differ in the slow ones. 'Has a reading' isn't the same as 'the model knows what to do with it', though — that gap is the con."
     },
+    "transformer-xl": {
+      "analogy": "Reading a book one page at a time and wiping your memory at every page turn — that was the vanilla Transformer. Transformer-XL keeps the previous page open on the desk (you can look at it, just not rewrite it) and stops counting word positions from the top of each page, counting the distance between words instead.",
+      "example": "Its two ideas outlived it separately: 'the past is a reusable cache' became the KV-cache worldview, and 'position should be relative, not absolute' is the exact thought RoPE and ALiBi each finished in 2021."
+    },
     "sparse-transformer": {
       "analogy": "Instead of re-reading every page of the book for every new word, follow a fixed skimming rule: read the pages right around you, plus every Nth page. Cheap, and after a few rounds of skimming, information from anywhere can reach you indirectly.",
       "example": "Like studying with a rule of 'current chapter + every chapter summary'. Works great — unless the one fact you need is on a page your rule never visits."
@@ -78,6 +82,10 @@ window.PLAIN_EXPLANATIONS = {
       "analogy": "Softmax must spend 100% of its attention budget somewhere, every step. When there's nothing worth looking at, models dump the surplus on the tokens that are always there — the very first ones. They become a junk drawer. Evict them (as sliding windows do) and the model falls apart.",
       "example": "The fix is almost funny: permanently keep the first ~4 tokens next to the sliding window, and you can stream millions of tokens on a fixed memory budget. But note what it isn't: the evicted middle is gone forever — streaming over a long past, not comprehending one."
     },
+    "mamba": {
+      "analogy": "A conveyor-belt memory with smart dials: every arriving word gets to turn the 'remember this' and 'forget that' knobs itself before flowing into a fixed-size state. Nothing ever looks back — there is no attention at all — the state just carries everything worth keeping forward.",
+      "example": "It matched Transformers without any attention, which forced the field to ask what attention was actually buying. The answer — exact lookups into the past — is precisely why the winning designs became hybrids instead of converts."
+    },
     "mla": {
       "analogy": "Vacuum-storage bags for the KV cache: compress every token's keys and values together into one small pouch, store only pouches, and unpack on the fly when reading (with the unpacking math folded in so it's nearly free). One complication: position labels (RoPE) don't survive vacuum-packing, so they travel in a separate side pocket.",
       "example": "~93% less cache than standard attention — smaller than GQA with quality at or above full MHA. This is the compression that funded DeepSeek's price war; you felt this mechanism as an API invoice."
@@ -93,6 +101,10 @@ window.PLAIN_EXPLANATIONS = {
     "nsa": {
       "analogy": "Earlier sparsity was a skimming rule handed to the model ('read every 10th page'). NSA raises a student who learns to skim from day one, with three habits trained together: keep chapter summaries (compressed tokens), choose which pages matter (learned block selection), and always hold the current page (sliding window).",
       "example": "Because the skimming is trained in — not bolted on — it matches full attention on benchmarks at a fraction of the cost, decoding up to ~11x faster at 64K. The price: you must commit at pretraining; you can't teach an already-trained model this way of reading."
+    },
+    "qwen3-next": {
+      "analogy": "A newsroom staffing decision: three fast, cheap reporters (linear layers, who summarize as they go) for every one meticulous fact-checker (an exact attention layer, who can look anything up verbatim). You no longer pick a mechanism — you set a staffing budget per layer.",
+      "example": "80 billion parameters with only ~3 billion working per token, 262K context, ~10x faster at long inputs than the dense model it replaced — the 'attention as a per-layer budget' ending of this timeline, shipped as something you can download."
     },
     "dsa": {
       "analogy": "DeepSeek already had an expensive expert (dense V3.1) that reads everything. So they trained a tiny, fast librarian by having it watch the expert: it learns to predict which ~2,048 of 128,000 books the expert would actually pull, then full attention runs on just those.",

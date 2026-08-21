@@ -67,11 +67,12 @@ extra = [k for k in plain["explanations"] if k not in {m['id'] for m in mechs}]
 if extra:
     err(f"plain explanations for unknown ids: {extra}")
 
-# 5. the permanent FLAG entries (bahdanau/topk flags cleared 2026-08-20
-#    after direct verification on the rendered arXiv abstract pages)
+# 5. the permanent FLAG entries: mechanisms whose dated source is a release/post,
+#    not an arXiv paper (bahdanau/topk flags cleared 2026-08-20 after direct
+#    verification on the rendered arXiv abstract pages)
 flagged = [m["id"] for m in mechs if m.get("dateNote", "").startswith("FLAG:")]
-if sorted(flagged) != sorted(["ntk-aware", "dsa"]):
-    err(f"expected exactly 2 FLAG entries (ntk-aware, dsa), found: {flagged}")
+if sorted(flagged) != sorted(["ntk-aware", "dsa", "qwen3-next"]):
+    err(f"expected exactly 3 FLAG entries (ntk-aware, dsa, qwen3-next), found: {flagged}")
 
 # 6. README date table matches JSON
 readme_path = os.path.join(ROOT, "README.md")

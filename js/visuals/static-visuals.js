@@ -195,6 +195,43 @@ window.Visuals["sinusoidal-pe"] = function (container) {
   V.caption(container, "Fast and slow waves together give every position a unique fingerprint — defined at any length. Slide past the shaded region: the fingerprint still exists, but the model never learned to use it.");
 };
 
+/* ---------- Transformer-XL: cached segment + relative ruler ---------- */
+
+window.Visuals["transformer-xl"] = function (container) {
+  const W = 470, H = 190, tokW = 24, y0 = 46;
+  const svg = V.svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W });
+  // segment 1 (cached, frozen)
+  svg.appendChild(V.text(24, 30, "segment 1 — cached, frozen (no gradients)", { "font-size": 9, fill: "#4ecdc4" }));
+  for (let i = 0; i < 8; i++) {
+    svg.appendChild(V.svgEl("rect", { x: 24 + i * tokW, y: y0, width: tokW - 3, height: 22, rx: 3, fill: "#12303a", stroke: "#4ecdc4", "stroke-dasharray": "3 2" }));
+  }
+  // segment 2 (live)
+  svg.appendChild(V.text(250, 30, "segment 2 — being processed", { "font-size": 9, fill: "#e6edf3" }));
+  for (let i = 0; i < 8; i++) {
+    svg.appendChild(V.svgEl("rect", { x: 250 + i * tokW, y: y0, width: tokW - 3, height: 22, rx: 3, fill: "#1c2330", stroke: "#9aa7b4" }));
+  }
+  // attention arcs from a live token back into the cache
+  const qx = 250 + 5 * tokW + 10;
+  [[1, 0.9], [3, 0.6], [6, 0.4]].forEach(([i, op]) => {
+    const tx = 24 + i * tokW + 10;
+    svg.appendChild(V.svgEl("path", {
+      d: `M ${qx} ${y0} C ${qx} ${y0 - 34}, ${tx} ${y0 - 34}, ${tx} ${y0}`,
+      fill: "none", stroke: "#4ecdc4", "stroke-width": 1.6, opacity: op
+    }));
+  });
+  svg.appendChild(V.svgEl("circle", { cx: qx, cy: y0 + 11, r: 3, fill: "#ff9f43" }));
+  svg.appendChild(V.text(24, y0 + 44, "attention reaches across the boundary into the cached past", { "font-size": 9 }));
+  // relative ruler
+  const ry = y0 + 66;
+  svg.appendChild(V.text(24, ry, "absolute positions (restart each segment):", { "font-size": 9, fill: "#ff6b6b" }));
+  svg.appendChild(V.text(280, ry, "0 1 2 3 …   0 1 2 3 …  ✗", { "font-size": 9, fill: "#ff6b6b", "font-family": "monospace" }));
+  svg.appendChild(V.text(24, ry + 20, "relative distances (valid across segments):", { "font-size": 9, fill: "#6bcb77" }));
+  svg.appendChild(V.text(280, ry + 20, "…  −3 −2 −1  me  ✓", { "font-size": 9, fill: "#6bcb77", "font-family": "monospace" }));
+  svg.appendChild(V.text(24, ry + 44, "Jan 2019: position goes relative, the past becomes a cache — both ideas outlive the model.", { "font-size": 9, fill: "#9aa7b4" }));
+  container.appendChild(svg);
+  V.caption(container, "The previous segment stays visible as frozen memory, and attention scores depend on how far back a token is — not on coordinates that reset every segment. Extends context; doesn't shrink the bill.");
+};
+
 /* ---------- 5. Sparse Transformer: strided vs fixed masks ---------- */
 
 window.Visuals["sparse-transformer"] = function (container) {
@@ -599,6 +636,60 @@ window.Visuals["attention-sinks"] = function (container) {
   V.caption(container, "Softmax must spend 100% of its budget, so models dump the surplus on the first tokens — content irrelevant. Pin those ~4 tokens forever next to the window and streaming is stable for millions of tokens. Note the gray cells: the evicted middle is not remembered, it's gone.");
 };
 
+/* ---------- Mamba: selectivity dials ---------- */
+
+window.Visuals["mamba"] = function (container) {
+  const W = 470, H = 200;
+  const svg = V.svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W });
+  const tokens = ["the", "code", "is", "40", "…", "ok"];
+  // token stream
+  tokens.forEach((t, i) => {
+    svg.appendChild(V.svgEl("rect", { x: 20 + i * 44, y: 16, width: 38, height: 20, rx: 4, fill: "#1c2330", stroke: "#2d3646" }));
+    svg.appendChild(V.text(39 + i * 44, 30, t, { "text-anchor": "middle", "font-size": 9 }));
+  });
+  const cursor = V.svgEl("rect", { x: 20, y: 16, width: 38, height: 20, rx: 4, fill: "none", stroke: "#6bcb77", "stroke-width": 2 });
+  svg.appendChild(cursor);
+  // dials
+  function dial(x, label) {
+    const g = V.svgEl("g");
+    g.appendChild(V.svgEl("circle", { cx: x, cy: 78, r: 16, fill: "none", stroke: "#9aa7b4" }));
+    const needle = V.svgEl("line", { x1: x, y1: 78, x2: x, y2: 64, stroke: "#6bcb77", "stroke-width": 2.5 });
+    g.appendChild(needle);
+    g.appendChild(V.text(x, 108, label, { "text-anchor": "middle", "font-size": 8.5 }));
+    svg.appendChild(g);
+    return needle;
+  }
+  const writeNeedle = dial(60, "write strength");
+  const forgetNeedle = dial(140, "forget rate");
+  svg.appendChild(V.text(30, 130, "each token sets the dials itself (selectivity)", { "font-size": 9, fill: "#6bcb77" }));
+  // fixed SSM comparison
+  svg.appendChild(V.svgEl("circle", { cx: 250, cy: 78, r: 16, fill: "none", stroke: "#2d3646" }));
+  svg.appendChild(V.svgEl("line", { x1: 250, y1: 78, x2: 250, y2: 64, stroke: "#6e7b8a", "stroke-width": 2.5 }));
+  svg.appendChild(V.text(250, 108, "older SSMs: dials welded", { "text-anchor": "middle", "font-size": 8.5, fill: "#6e7b8a" }));
+  // state + throughput
+  svg.appendChild(V.svgEl("rect", { x: 330, y: 58, width: 40, height: 40, rx: 5, fill: "#12303a", stroke: "#4ecdc4" }));
+  svg.appendChild(V.text(350, 82, "state", { "text-anchor": "middle", "font-size": 9, fill: "#4ecdc4" }));
+  svg.appendChild(V.text(330, 112, "fixed size, forever", { "font-size": 8, fill: "#4ecdc4" }));
+  svg.appendChild(V.text(20, 156, "generation throughput:", { "font-size": 9 }));
+  svg.appendChild(V.svgEl("rect", { x: 160, y: 148, width: 40, height: 11, rx: 2, fill: "#9aa7b4" }));
+  svg.appendChild(V.text(204, 157, "Transformer", { "font-size": 8 }));
+  svg.appendChild(V.svgEl("rect", { x: 160, y: 166, width: 200, height: 11, rx: 2, fill: "#6bcb77" }));
+  svg.appendChild(V.text(364, 175, "Mamba ~5×", { "font-size": 8, fill: "#6bcb77" }));
+  // animate dials per token
+  let step = 0;
+  setInterval(() => {
+    step = (step + 1) % tokens.length;
+    cursor.setAttribute("x", 20 + step * 44);
+    const w = (V.prand(step, 1, 21) - 0.5) * 1.6, f = (V.prand(step, 2, 22) - 0.5) * 1.6;
+    writeNeedle.setAttribute("x2", 60 + Math.sin(w) * 14);
+    writeNeedle.setAttribute("y2", 78 - Math.cos(w) * 14);
+    forgetNeedle.setAttribute("x2", 140 + Math.sin(f) * 14);
+    forgetNeedle.setAttribute("y2", 78 - Math.cos(f) * 14);
+  }, 900);
+  container.appendChild(svg);
+  V.caption(container, "No attention anywhere: a fixed-size recurrent state flows forward, and — the new part — every token adjusts its own write and forget dials. Content-dependent memory without ever looking back. Its ceiling is the same as linear attention's: nothing can be retrieved verbatim.");
+};
+
 /* ---------- 19. MLA: the latent funnel ---------- */
 
 window.Visuals["mla"] = function (container) {
@@ -743,6 +834,42 @@ window.Visuals["nsa"] = function (container) {
   svg.appendChild(V.text(330, 184, "NSA ~11× faster", { "font-size": 8, fill: "#a78bfa" }));
   container.appendChild(svg);
   V.caption(container, "Three reading habits trained together — chapter summaries, learned page selection (GPU-friendly whole blocks, not scattered tokens), and the current page — merged by a learned gate. Sparsity as a trained skill, not a bolted-on rule.");
+};
+
+/* ---------- Qwen3-Next: the hybrid layer stack ---------- */
+
+window.Visuals["qwen3-next"] = function (container) {
+  const W = 470, H = 200;
+  const svg = V.svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W });
+  svg.appendChild(V.text(20, 16, "the 48-layer stack: 12 × [ 3 linear + 1 exact ]", { "font-size": 10, fill: "#e6edf3" }));
+  // 4 visible blocks of the repeating pattern + ellipsis
+  for (let b = 0; b < 4; b++) {
+    const x = 20 + b * 88;
+    for (let i = 0; i < 4; i++) {
+      const exact = i === 3;
+      svg.appendChild(V.svgEl("rect", {
+        x: x + i * 20, y: 28, width: 17, height: 44, rx: 3,
+        fill: exact ? "#ff6b6b" : "#6bcb77", opacity: exact ? 0.95 : 0.7
+      }));
+    }
+  }
+  svg.appendChild(V.text(376, 54, "… ×12", { "font-size": 12, fill: "#9aa7b4" }));
+  svg.appendChild(V.svgEl("rect", { x: 20, y: 86, width: 12, height: 12, rx: 2, fill: "#6bcb77", opacity: 0.7 }));
+  svg.appendChild(V.text(38, 96, "Gated DeltaNet — flat memory, no KV cache growth", { "font-size": 9 }));
+  svg.appendChild(V.svgEl("rect", { x: 20, y: 104, width: 12, height: 12, rx: 2, fill: "#ff6b6b" }));
+  svg.appendChild(V.text(38, 114, "gated full attention — exact retrieval, pays the bill", { "font-size": 9 }));
+  // comparison bars
+  const bx = 20, by = 140;
+  svg.appendChild(V.text(bx, by - 4, "KV cache at 262K context (illustrative):", { "font-size": 9 }));
+  svg.appendChild(V.svgEl("rect", { x: bx + 150, y: by - 12, width: 220, height: 10, rx: 2, fill: "#9aa7b4" }));
+  svg.appendChild(V.text(bx + 374, by - 3, "all exact", { "font-size": 8 }));
+  svg.appendChild(V.svgEl("rect", { x: bx + 150, y: by + 4, width: 55, height: 10, rx: 2, fill: "#ffd166" }));
+  svg.appendChild(V.text(bx + 210, by + 13, "hybrid: only ¼ of layers cache", { "font-size": 8, fill: "#ffd166" }));
+  svg.appendChild(V.svgEl("rect", { x: bx + 150, y: by + 20, width: 4, height: 10, rx: 1, fill: "#6bcb77" }));
+  svg.appendChild(V.text(bx + 160, by + 29, "all linear — cheapest, but nothing retrieves verbatim", { "font-size": 8, fill: "#6bcb77" }));
+  svg.appendChild(V.text(bx, by + 52, "attention is no longer an identity — it's a per-layer budget line.", { "font-size": 9.5, fill: "#e6edf3" }));
+  container.appendChild(svg);
+  V.caption(container, "Three cheap linear layers for every exact one: most of the stack runs on flat memory, and the few full-attention layers supply the verbatim recall linear memories can't. The trade-off every card above wrestled with, resolved as an allocation.");
 };
 
 /* ---------- 23. DSA: the lightning indexer ---------- */

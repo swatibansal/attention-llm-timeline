@@ -411,7 +411,7 @@
     f.appendChild(also);
 
     f.appendChild(el("p", "footer-credit",
-      "Dates are arXiv v1 submission dates by policy (see README for the two flagged exceptions). " +
+      "Dates are arXiv v1 submission dates by policy (see README for the three flagged exceptions). " +
       "Full provenance: data/mechanisms.json; all primary sources are linked per card."));
   }
 

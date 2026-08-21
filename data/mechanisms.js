@@ -5,10 +5,9 @@ window.MECHANISMS_DATA = {
     "generated": "2026-08-20",
     "datePolicy": "Every 'date' is the arXiv v1 submission date read from the arXiv abstract page's '[Submitted on ...]' line, except entries whose 'dateSourceType' is not 'arxiv-v1' (see 'dateNote'). Timeline order is strictly by 'date'.",
     "verificationFlags": [
-      "bahdanau-attention: v1 date confirmed via search-indexed arXiv record (abstract page rendered without submission line); multiple independent indexes agree on 1 Sep 2014.",
-      "topk-attention: same fetch limitation; indexes agree on 13 Jun 2021.",
       "ntk-aware: Reddit post, dated ~30 Jun 2023 via secondary sources (rosinality notes 2023-07-01, HF TGI issue #512); +/-1 day timezone ambiguity.",
-      "dsa: not an arXiv paper; date is the official DeepSeek announcement (URL slug news250929)."
+      "dsa: not an arXiv paper; date is the official DeepSeek announcement (URL slug news250929). DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the mechanism's launch.",
+      "CLEARED 2026-08-20: bahdanau-attention and topk-attention were originally flagged because the arXiv abstract pages rendered without their submission lines; both lines now verified directly on the rendered pages ('[Submitted on 1 Sep 2014]', '[Submitted on 13 Jun 2021]')."
     ]
   },
   "eras": [
@@ -65,7 +64,7 @@ window.MECHANISMS_DATA = {
       "era": "exactness",
       "date": "2014-09-01",
       "dateSourceType": "arxiv-v1",
-      "dateNote": "FLAG: submission line confirmed via indexed arXiv record, not rendered page.",
+      "dateNote": "Verified directly on the rendered arXiv abstract page (re-checked 20 Aug 2026): '[Submitted on 1 Sep 2014]'. An earlier fetch limitation flag was cleared.",
       "paper": "Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau, Cho, Bengio)",
       "link": "https://arxiv.org/abs/1409.0473",
       "problem": "Seq2seq RNNs crushed an entire source sentence into one fixed vector; translation quality collapsed on long sentences.",
@@ -312,7 +311,7 @@ window.MECHANISMS_DATA = {
       "era": "position-wars",
       "date": "2021-06-13",
       "dateSourceType": "arxiv-v1",
-      "dateNote": "FLAG: submission line confirmed via indexed arXiv record, not rendered page.",
+      "dateNote": "Verified directly on the rendered arXiv abstract page (re-checked 20 Aug 2026): '[Submitted on 13 Jun 2021]'. An earlier fetch limitation flag was cleared.",
       "paper": "Memory-efficient Transformers via Top-k Attention (Gupta, Dar, Goodman, Ciprut, Berant)",
       "link": "https://arxiv.org/abs/2106.06899",
       "problem": "Softmax's output is dominated by a handful of keys anyway - so why materialize and store the full n-by-n matrix?",
@@ -604,7 +603,7 @@ window.MECHANISMS_DATA = {
       "era": "learned-selection",
       "date": "2025-09-29",
       "dateSourceType": "release",
-      "dateNote": "FLAG: not an arXiv paper. Date is DeepSeek's official V3.2-Exp announcement (api-docs.deepseek.com/news/news250929 - the slug encodes the date); tech report PDF in the GitHub repo.",
+      "dateNote": "FLAG: not an arXiv paper. Date is DeepSeek's official V3.2-Exp announcement (api-docs.deepseek.com/news/news250929 - the slug encodes the date); tech report PDF in the GitHub repo. DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the launch.",
       "paper": "DeepSeek-V3.2-Exp tech report (introduces DSA)",
       "link": "https://api-docs.deepseek.com/news/news250929/",
       "problem": "NSA needs pretraining from scratch. DeepSeek already had V3.1 trained dense at 128K - could sparsity be retrofitted onto a frontier model without quality loss?",

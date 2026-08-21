@@ -13,11 +13,11 @@ No framework, no build step. Either:
 
 ## The date policy (read this before trusting any date)
 
-Every date is the **arXiv v1 submission date**, read from the arXiv abstract page's "[Submitted on …]" line. Not conference dates, not blog announcements, not model release dates — one consistent rule, applied everywhere. The four exceptions are flagged (⚑) below and in the UI.
+Every date is the **arXiv v1 submission date**, read from the arXiv abstract page's "[Submitted on …]" line. Not conference dates, not blog announcements, not model release dates — one consistent rule, applied everywhere. The two exceptions are flagged (⚑) below and in the UI.
 
 | Mechanism | v1 date | Source |
 |---|---|---|
-| Additive attention (Bahdanau) | 2014-09-01 | arXiv 1409.0473 ⚑ |
+| Additive attention (Bahdanau) | 2014-09-01 | arXiv 1409.0473 |
 | Learned absolute PE (ConvS2S) | 2017-05-08 | arXiv 1705.03122 |
 | Scaled dot-product + MHA | 2017-06-12 | arXiv 1706.03762 |
 | Sinusoidal PE | 2017-06-12 | arXiv 1706.03762 |
@@ -27,7 +27,7 @@ Every date is the **arXiv v1 submission date**, read from the arXiv abstract pag
 | Linear attention | 2020-06-29 | arXiv 2006.16236 |
 | Delta rule (FWP) | 2021-02-22 | arXiv 2102.11174 |
 | RoPE | 2021-04-20 | arXiv 2104.09864 |
-| Top-k attention | 2021-06-13 | arXiv 2106.06899 ⚑ |
+| Top-k attention | 2021-06-13 | arXiv 2106.06899 |
 | ALiBi | 2021-08-27 | arXiv 2108.12409 |
 | FlashAttention | 2022-05-27 | arXiv 2205.14135 |
 | GQA | 2023-05-22 | arXiv 2305.13245 |
@@ -42,14 +42,12 @@ Every date is the **arXiv v1 submission date**, read from the arXiv abstract pag
 | DSA (V3.2-Exp) | 2025-09-29 | DeepSeek announcement news250929 ⚑ (no arXiv) |
 | DroPE (Sakana AI) | 2025-12-13 | arXiv 2512.12167 |
 
-### The four ⚑ flags, and what they mean
+### The two ⚑ flags, and what they mean
 
-1. **Bahdanau attention (2014-09-01)** — the arXiv abstract page rendered without its submission line at verification time; the v1 date is confirmed via multiple independent search-indexed arXiv records, which agree on 1 Sep 2014.
-2. **Top-k attention (2021-06-13)** — same fetch limitation; independent indexes agree on 13 Jun 2021.
-3. **NTK-aware scaling (2023-06-30)** — **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), dated ~30 Jun 2023 with ±1 day of timezone ambiguity, corroborated by contemporaneous notes and GitHub issues. Citing the Reddit post is the honest citation; there is no arXiv version.
-4. **DSA (2025-09-29)** — **no arXiv paper.** The date is DeepSeek's official V3.2-Exp announcement (the URL slug `news250929` encodes it); the tech report PDF lives in the GitHub repo.
+1. **NTK-aware scaling (2023-06-30)** — **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), dated ~30 Jun 2023 with ±1 day of timezone ambiguity, corroborated by contemporaneous notes and GitHub issues. Citing the Reddit post is the honest citation; there is no arXiv version.
+2. **DSA (2025-09-29)** — **no arXiv paper for the mechanism's launch.** The date is DeepSeek's official V3.2-Exp announcement (the URL slug `news250929` encodes it); the tech report PDF lives in the GitHub repo. DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the launch and so is a secondary reference, not the dated source.
 
-These flags appear in the UI on the affected cards (hover the ⚑).
+These flags appear in the UI on the affected cards (hover the ⚑). Two earlier flags — Bahdanau and Top-k, originally flagged because their arXiv abstract pages rendered without submission lines — were **cleared on 20 Aug 2026** by direct verification on the rendered pages ("[Submitted on 1 Sep 2014]", "[Submitted on 13 Jun 2021]"); their cards keep an ⓘ note recording the re-check.
 
 ### Date traps this timeline defuses
 
@@ -84,9 +82,9 @@ attention-timeline/
 - Dates, paper titles, pros/cons, and "pick it when" text render *only* from `data/mechanisms.json`. Nothing is regenerated from model memory.
 - The "In plain words" analogies live in a separate file (`data/plain-explanations.json`), are visually distinct, and carry an explicit "not part of the verified dataset" disclaimer.
 - No card renders without at least 2 cons and a "pick it when" — the renderer raises a visible error banner instead.
-- On every page load the app diffs each rendered `<time datetime>` against the JSON, checks strict chronological DOM order, and confirms all four ⚑ flags are shown; the console logs `DATE-CHECK PASSED` or a visible error banner appears.
+- On every page load the app diffs each rendered `<time datetime>` against the JSON, checks strict chronological DOM order, and confirms all ⚑ flags are shown; the console logs `DATE-CHECK PASSED` or a visible error banner appears.
 
-**Pre-submission check:** `python3 scripts/verify.py` — confirms the JS data wrappers are byte-equivalent to the JSON, all gates hold, the four flags are present, and every date in this README's table matches `mechanisms.json`.
+**Pre-publication check:** `python3 scripts/verify.py` — confirms the JS data wrappers are byte-equivalent to the JSON, all gates hold, the two flags are present, and every date in this README's table matches `mechanisms.json`.
 
 ## Sources
 

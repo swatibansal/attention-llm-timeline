@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attention Timeline — every mechanism, in launch order</title>
+  <meta name="description" content="Every attention mechanism 2014–2025, ordered by verified launch date, each explained as the answer to a problem that existed at that moment — with honest pros, cons, and when you'd pick it.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>The Attention Timeline</h1>
+    <p class="thesis">Vanilla attention was never wrong — it was <em>expensive</em>. Every mechanism since June 2017 is someone looking at one of two bills (O(n²) compute, ever-growing KV memory) and paying less. Laid out strictly by launch date, the field visibly changes its mind — twice about memory, three times about position.</p>
+    <div class="acts-strip" id="acts-strip" role="navigation" aria-label="Jump to an act"></div>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-inner">
+      <div class="family-filters" id="family-filters" role="group" aria-label="Filter by mechanism family"></div>
+      <label class="story-toggle" title="Hide the details and read the field's story as six acts">
+        <input type="checkbox" id="story-mode-toggle">
+        <span>Story mode</span>
+      </label>
+    </div>
+  </div>
+
+  <main>
+    <section class="overview" aria-label="Timeline overview">
+      <h2 class="visually-hidden">Overview: 2014 to 2026</h2>
+      <div id="overview-strip" class="overview-strip"></div>
+      <p class="overview-hint">Each dot is a mechanism, colored by family. Shaded bands are the six acts. Click a dot to jump to its card.</p>
+    </section>
+
+    <section id="timeline" class="timeline" aria-label="Chronological timeline of attention mechanisms"></section>
+
+    <footer class="site-footer" id="what-comes-next"></footer>
+  </main>
+
+  <div id="data-error" class="data-error" hidden></div>
+
+  <!-- Data (js wrappers are auto-generated from the json; fetch is preferred, these are the file:// fallback) -->
+  <script src="data/mechanisms.js"></script>
+  <script src="data/plain-explanations.js"></script>
+
+  <!-- Visuals: static SVG generators + the five interactive modules -->
+  <script src="js/visuals/static-visuals.js"></script>
+  <script src="js/visuals/dot-product.js"></script>
+  <script src="js/visuals/rope.js"></script>
+  <script src="js/visuals/gqa.js"></script>
+  <script src="js/visuals/linear-attention.js"></script>
+  <script src="js/visuals/delta-rule.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

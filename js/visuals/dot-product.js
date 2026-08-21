@@ -8,7 +8,7 @@ window.Visuals["scaled-dot-product"] = function (container) {
   const n = tokens.length, cell = 34, pad = 52;
   const D_K = 64;
 
-  // deterministic raw logits per head — different heads light different pairs
+  // deterministic raw logits per head - different heads light different pairs
   function rawScore(head, i, j) {
     let s = (V.prand(i, j, head * 17) - 0.35) * 6;
     if (head === 0 && Math.abs(i - j) === 1) s += 5;            // head 0: neighbors (syntax-ish)
@@ -79,7 +79,7 @@ window.Visuals["scaled-dot-product"] = function (container) {
       readout.appendChild(V.text(rx + Math.max(1, p * 100) + 4, pad + j * cell + cell / 2 + 2, tokens[j] + " " + (p * 100).toFixed(0) + "%", { "font-size": 8 }));
     });
     const rowSum = probs.reduce((a, b) => a + b, 0);
-    readout.appendChild(V.text(rx, pad + n * cell + 12, "row sums to " + rowSum.toFixed(2) + " — softmax spends its whole budget", { "font-size": 8 }));
+    readout.appendChild(V.text(rx, pad + n * cell + 12, "row sums to " + rowSum.toFixed(2) + " - softmax spends its whole budget", { "font-size": 8 }));
   }
 
   container.appendChild(svg);
@@ -106,5 +106,5 @@ window.Visuals["scaled-dot-product"] = function (container) {
   c.appendChild(l2);
 
   draw();
-  V.caption(container, "Every token scores every other token — this whole n×n grid is the O(n²) bill. Click a row to inspect its softmax. Switch heads: each one independently learned to track something different (try head 3: “purred” finds “cat”). Toggle scaling off and watch distributions collapse to spikes.");
+  V.caption(container, "Every token scores every other token - this whole n×n grid is the O(n²) bill. Click a row to inspect its softmax. Switch heads: each one independently learned to track something different (try head 3: “purred” finds “cat”). Toggle scaling off and watch distributions collapse to spikes.");
 };

@@ -1,4 +1,4 @@
-/* Interactive: GQA — the MHA ↔ MQA dial. Turn the KV-head dial and watch
+/* Interactive: GQA - the MHA ↔ MQA dial. Turn the KV-head dial and watch
    the cache bar shrink while the quality bar barely moves until the far end. */
 
 window.Visuals["gqa"] = function (container) {
@@ -34,7 +34,7 @@ window.Visuals["gqa"] = function (container) {
         g.appendChild(V.svgEl("line", { x1: 24 + i * 52 + 22, y1: 44, x2: x + gw / 2, y2: 92, stroke: famColor, opacity: 0.5 }));
       }
     }
-    const name = kv === 8 ? "MHA (8 KV heads — all private)" : kv === 1 ? "MQA (1 shared KV head)" : `GQA (${kv} KV heads, groups of ${groupSize})`;
+    const name = kv === 8 ? "MHA (8 KV heads - all private)" : kv === 1 ? "MQA (1 shared KV head)" : `GQA (${kv} KV heads, groups of ${groupSize})`;
     g.appendChild(V.text(24, 142, name, { fill: "#e6edf3", "font-weight": "bold" }));
     // bars
     const cacheW = (kv / 8) * 300;
@@ -45,7 +45,7 @@ window.Visuals["gqa"] = function (container) {
     g.appendChild(V.text(24, 200, "quality", { "font-size": 10 }));
     g.appendChild(V.svgEl("rect", { x: 100, y: 190, width: q * 3, height: 14, rx: 3, fill: "#6bcb77" }));
     g.appendChild(V.text(106 + q * 3, 201, q.toFixed(1) + " (illustrative)", { "font-size": 10, fill: "#6bcb77" }));
-    const verdict = kv === 8 ? "full quality, full bill" : kv === 1 ? "cheapest — and you finally feel the haircut" : "the sweet spot the industry standardized on";
+    const verdict = kv === 8 ? "full quality, full bill" : kv === 1 ? "cheapest - and you finally feel the haircut" : "the sweet spot the industry standardized on";
     g.appendChild(V.text(24, 228, verdict, { "font-size": 10, fill: famColor }));
   }
 
@@ -58,5 +58,5 @@ window.Visuals["gqa"] = function (container) {
     c.appendChild(b);
   });
   draw();
-  V.caption(container, "One dial from MHA (8 private K/V notebooks) through GQA to MQA (1 shared). The cache bar halves at every step — the quality bar barely moves until the last one. That asymmetry is why GQA, not MQA, became the default. Quality bar is illustrative of the paper's finding, not a benchmark.");
+  V.caption(container, "One dial from MHA (8 private K/V notebooks) through GQA to MQA (1 shared). The cache bar halves at every step - the quality bar barely moves until the last one. That asymmetry is why GQA, not MQA, became the default. Quality bar is illustrative of the paper's finding, not a benchmark.");
 };

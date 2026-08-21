@@ -1,4 +1,4 @@
-/* Interactive: linear attention — the re-association trick and the flat memory bar.
+/* Interactive: linear attention - the re-association trick and the flat memory bar.
    Play the token stream: full attention's memory grows, the linear state doesn't,
    and old exact content visibly smudges. */
 
@@ -57,7 +57,7 @@ window.Visuals["linear-attention"] = function (container) {
       const blur = Math.min(0.85, state.t / MAXTOK);
       r.setAttribute("fill", V.heatColor(0.15 + heat * (1 - blur * 0.4) * 0.7));
     });
-    if (state.t > 12) smudgeLbl.textContent = "every token is squashed into the same 25 numbers — early exact content is smudging";
+    if (state.t > 12) smudgeLbl.textContent = "every token is squashed into the same 25 numbers - early exact content is smudging";
     if (state.t > 26) { recallLbl.textContent = "“what was token #2, exactly?” → a smudge. Retrieval is the casualty."; recallLbl.setAttribute("fill", "#ff6b6b"); }
   }
   function stop() {
@@ -80,5 +80,5 @@ window.Visuals["linear-attention"] = function (container) {
     state.playing = setInterval(step, 180);
   });
   c.appendChild(btn);
-  V.caption(container, "Remove softmax and the parentheses move: instead of an n×n comparison table, keep a d×d running summary updated per token. Press play — the red cache grows with every token, the green state never does. The fine print plays out in the grid: one fixed-size board absorbing everything, smudging as it goes.");
+  V.caption(container, "Remove softmax and the parentheses move: instead of an n×n comparison table, keep a d×d running summary updated per token. Press play - the red cache grows with every token, the green state never does. The fine print plays out in the grid: one fixed-size board absorbing everything, smudging as it goes.");
 };

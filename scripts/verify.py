@@ -8,7 +8,7 @@
 5. the four FLAG entries are present and flagged
 6. every date in README.md's table matches mechanisms.json
 
-The in-browser half of the check (DOM dates vs JSON) runs automatically on page load —
+The in-browser half of the check (DOM dates vs JSON) runs automatically on page load -
 open the console and look for 'DATE-CHECK PASSED'.
 """
 import json
@@ -40,7 +40,7 @@ for src, var in [("data/mechanisms.json", "MECHANISMS_DATA"),
     with open(os.path.join(ROOT, src)) as f:
         want = json.load(f)
     if json.loads(m.group(1)) != want:
-        err(f"{js_path} content differs from {src} — regenerate with scripts/gen-data-js.py")
+        err(f"{js_path} content differs from {src} - regenerate with scripts/gen-data-js.py")
 
 mechs = data["mechanisms"]
 

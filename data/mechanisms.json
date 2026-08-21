@@ -721,12 +721,12 @@
     }
   ],
   "alsoNotable": {
-    "note": "Candidates the app may add later. Dates below are NOT yet verified to the day against primary sources - verify before promoting any of these onto the main timeline. (Transformer-XL, Mamba, and Qwen3-Next were promoted to the timeline on 2026-08-20 after date verification.)",
+    "note": "Candidates not yet on the timeline. Dates are NOT yet verified against primary sources - verification pending before any of these can be promoted.",
     "items": [
       "Reformer / LSH attention (Kitaev et al., ~Jan 2020, arXiv 2001.04451)",
       "Performer / FAVOR+ random features (Choromanski et al., ~Sep-Oct 2020, arXiv 2009.14794)",
       "BigBird global+window+random sparsity (Zaheer et al., ~Jul 2020, arXiv 2007.14062)",
-      "Mamba2 / state-space duality (Gu & Dao, ~May 2024, arXiv 2405.21060) - the follow-up whose gate Gated DeltaNet imports"
+      "Mamba2 / state-space duality (Gu & Dao, ~May 2024, arXiv 2405.21060)"
     ]
   }
 }

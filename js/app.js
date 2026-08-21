@@ -1,4 +1,4 @@
-/* Attention Timeline — renderer.
+/* Attention Timeline - renderer.
    Rules enforced in code, not by convention:
    - cards render in strict `date` order from data/mechanisms.json
    - a card with < 2 cons or no pickWhen refuses to render and raises an error banner
@@ -27,22 +27,22 @@
   };
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  // UI copy only — one-liners for the header guide (the verified era stories
+  // UI copy only - one-liners for the header guide (the verified era stories
   // from mechanisms.json render in full at each era header).
   const ACT_BLURBS = {
     exactness: "Attention is born, then made parallel and exact. Nobody counts cost at 512 tokens.",
-    "first-bill": "Sequences grow and the n² matrix plus KV cache become real money. Attend to less, cache less — or become an RNN.",
+    "first-bill": "Sequences grow and the n² matrix plus KV cache become real money. Attend to less, cache less - or become an RNN.",
     "position-wars": "RoPE vs ALiBi on how to encode position; FlashAttention makes exact attention fast and kills a generation of approximations.",
     "year-of-length": "Context length becomes a product feature: GQA by default, and a cottage industry of RoPE stretching (PI → NTK → YaRN).",
     "memory-strikes-back": "KV cache dominates serving cost again: MLA compresses it, and the 2021 delta rule finally becomes trainable.",
     "learned-selection": "Sparsity becomes a trained component, API prices halve, and explicit position may have been scaffolding all along."
   };
   const FAMILY_BLURBS = {
-    core: "The exact mechanism itself — from Bahdanau's original to multi-head attention.",
-    position: "How a model knows word order — and every trick for stretching it past training length.",
+    core: "The exact mechanism itself - from Bahdanau's original to multi-head attention.",
+    position: "How a model knows word order - and every trick for stretching it past training length.",
     kv: "Shrinking the per-token memory cache that GPU serving bills are made of.",
     sparsity: "Attend to fewer places: hand-drawn stencils first, learned selection later.",
-    linear: "Drop softmax, keep a fixed-size state — attention that behaves like an RNN.",
+    linear: "Drop softmax, keep a fixed-size state - attention that behaves like an RNN.",
     "exact-fast": "Same exact math, radically faster kernels. Changes the price, not the capability."
   };
 
@@ -71,7 +71,7 @@
       if (!r.ok) throw new Error(r.status);
       return await r.json();
     } catch (e) {
-      // file:// blocks fetch — fall back to the generated .js wrapper
+      // file:// blocks fetch - fall back to the generated .js wrapper
       if (window[fallbackGlobal]) return window[fallbackGlobal];
       throw new Error("could not load " + path + " and no fallback global " + fallbackGlobal);
     }
@@ -214,7 +214,7 @@
     // central axis
     mk("line", { x1: x0 - 6, y1: axisY, x2: x1 + 6, y2: axisY, stroke: "#2d3646", "stroke-width": 1.5 });
 
-    // dots — spread vertically when dates crowd; stem connects each dot to the axis
+    // dots - spread vertically when dates crowd; stem connects each dot to the axis
     const placed = [];
     mechanisms.forEach(m => {
       const cx = xOf(m.date);
@@ -232,7 +232,7 @@
       });
       dot.dataset.family = m.family;
       const title = document.createElementNS(NS, "title");
-      title.textContent = `${m.name} — ${formatDate(m.date)}`;
+      title.textContent = `${m.name} - ${formatDate(m.date)}`;
       dot.appendChild(title);
       dot.addEventListener("click", () => {
         const card = document.getElementById("card-" + m.id);
@@ -274,13 +274,13 @@
   }
 
   function buildCard(data, m, plain) {
-    // hard gates — never render a card without cons and a pickWhen
+    // hard gates - never render a card without cons and a pickWhen
     if (!Array.isArray(m.cons) || m.cons.length < 2) {
-      fatal(`mechanism "${m.id}" has fewer than 2 cons — refusing to render it.`);
+      fatal(`mechanism "${m.id}" has fewer than 2 cons - refusing to render it.`);
       return null;
     }
     if (!m.pickWhen) {
-      fatal(`mechanism "${m.id}" has no pickWhen — refusing to render it.`);
+      fatal(`mechanism "${m.id}" has no pickWhen - refusing to render it.`);
       return null;
     }
 
@@ -293,7 +293,7 @@
     const top = el("div", "card-top");
     const time = document.createElement("time");
     time.className = "date-badge";
-    time.setAttribute("datetime", m.date); // byte-for-byte from JSON — verified by selfCheck()
+    time.setAttribute("datetime", m.date); // byte-for-byte from JSON - verified by selfCheck()
     time.textContent = formatDate(m.date);
     top.appendChild(time);
     if (m.dateNote) {
@@ -341,7 +341,7 @@
       const ex = el("p", "plain-example", pl.example);
       block.appendChild(ex);
       block.appendChild(el("span", "plain-disclaimer",
-        "Analogy for intuition only — not part of the verified dataset. Dates, pros/cons and quotes come from data/mechanisms.json."));
+        "Analogy for intuition only - not part of the verified dataset. Dates, pros/cons and quotes come from data/mechanisms.json."));
       card.appendChild(block);
     }
 
@@ -398,7 +398,7 @@
     const finalEra = data.eras[data.eras.length - 1];
     f.appendChild(el("p", null, finalEra.story));
     f.appendChild(el("p", null,
-      "The trajectory across all six acts: attention is becoming a per-layer budget decision, not an architecture identity — " +
+      "The trajectory across all six acts: attention is becoming a per-layer budget decision, not an architecture identity - " +
       "hybrid stacks mixing linear and exact layers, sparsity learned rather than drawn, and position increasingly implicit. " +
       "If DroPE holds, the next era trains position in and throws it away."));
 

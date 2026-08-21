@@ -1,4 +1,4 @@
-/* Interactive: RoPE — rotating vectors on circles at different frequencies.
+/* Interactive: RoPE - rotating vectors on circles at different frequencies.
    Drag the pair of tokens along the sequence: relative angle (and score) stays
    constant. Push the distance past training length: fast dims wrap and alias. */
 
@@ -41,8 +41,8 @@ window.Visuals["rope"] = function (container) {
     dial.appendChild(V.text(198, 164, "token B at position " + nPos, { "font-size": 10 }));
     const past = nPos > TRAIN_LEN;
     const statusMsg = past
-      ? "⚠ past trained length (" + TRAIN_LEN + "): fast dims have wrapped like a clock past midnight — distances misread"
-      : "score between A and B depends only on the distance " + state.dist + " — slide the pair and nothing changes";
+      ? "⚠ past trained length (" + TRAIN_LEN + "): fast dims have wrapped like a clock past midnight - distances misread"
+      : "score between A and B depends only on the distance " + state.dist + " - slide the pair and nothing changes";
     dial.appendChild(V.text(24, 188, statusMsg, { "font-size": 9.5, fill: past ? "#ff6b6b" : "#6bcb77" }));
   }
 
@@ -64,5 +64,5 @@ window.Visuals["rope"] = function (container) {
   c.appendChild(sDist); c.appendChild(lblDist);
   update();
 
-  V.caption(container, "Each dimension pair spins at its own frequency — position becomes rotation. Move both tokens together: every Δ angle is unchanged, so attention sees only relative position. Now grow the distance past the trained length and watch the fast dial wrap: that aliasing is exactly why RoPE fails to extrapolate — and why PI, NTK, YaRN, and DroPE exist.");
+  V.caption(container, "Each dimension pair spins at its own frequency - position becomes rotation. Move both tokens together: every Δ angle is unchanged, so attention sees only relative position. Now grow the distance past the trained length and watch the fast dial wrap: that aliasing is exactly why RoPE fails to extrapolate - and why PI, NTK, YaRN, and DroPE exist.");
 };

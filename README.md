@@ -1,6 +1,6 @@
 # The Attention Timeline
 
-Every attention mechanism from 2014 to 2025, ordered **strictly by launch date**, each presented as the answer to a problem that existed at that moment — with honest pros, cons, and "when you'd pick it". An independent research timeline of how the field paid down attention's two bills: O(n²) compute and the ever-growing KV cache.
+Every attention mechanism from 2014 to 2025, ordered **strictly by launch date**, each presented as the answer to a problem that existed at that moment - with honest pros, cons, and "when you'd pick it". An independent research timeline of how the field paid down attention's two bills: O(n²) compute and the ever-growing KV cache.
 
 **Live site:** _(add Netlify URL after deploy)_
 
@@ -8,12 +8,12 @@ Every attention mechanism from 2014 to 2025, ordered **strictly by launch date**
 
 No framework, no build step. Either:
 
-- open `index.html` directly (`file://` works — data ships as both JSON and a generated JS fallback), or
+- open `index.html` directly (`file://` works - data ships as both JSON and a generated JS fallback), or
 - `netlify dev` / drag-and-drop the folder onto Netlify (`netlify.toml` publishes the root).
 
 ## The date policy (read this before trusting any date)
 
-Every date is the **arXiv v1 submission date**, read from the arXiv abstract page's "[Submitted on …]" line. Not conference dates, not blog announcements, not model release dates — one consistent rule, applied everywhere. The three exceptions are flagged (⚑) below and in the UI.
+Every date is the **arXiv v1 submission date**, read from the arXiv abstract page's "[Submitted on …]" line. Not conference dates, not blog announcements, not model release dates - one consistent rule, applied everywhere. The three exceptions are flagged (⚑) below and in the UI.
 
 | Mechanism | v1 date | Source |
 |---|---|---|
@@ -47,21 +47,21 @@ Every date is the **arXiv v1 submission date**, read from the arXiv abstract pag
 
 ### The three ⚑ flags, and what they mean
 
-1. **NTK-aware scaling (2023-06-30)** — **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), dated ~30 Jun 2023 with ±1 day of timezone ambiguity, corroborated by contemporaneous notes and GitHub issues. Citing the Reddit post is the honest citation; there is no arXiv version.
-2. **Qwen3-Next (2025-09-11)** — **a model release, not a paper.** The date is the official Alibaba Qwen announcement (11 Sep 2025 17:50 UTC, decoded from the X post's snowflake ID; Hugging Face model cards and vLLM support landed the same day). Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.
-3. **DSA (2025-09-29)** — **no arXiv paper for the mechanism's launch.** The date is DeepSeek's official V3.2-Exp announcement (the URL slug `news250929` encodes it); the tech report PDF lives in the GitHub repo. DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the launch and so is a secondary reference, not the dated source.
+1. **NTK-aware scaling (2023-06-30)** - **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), dated ~30 Jun 2023 with ±1 day of timezone ambiguity, corroborated by contemporaneous notes and GitHub issues. Citing the Reddit post is the honest citation; there is no arXiv version.
+2. **Qwen3-Next (2025-09-11)** - **a model release, not a paper.** The date is the official Alibaba Qwen announcement (11 Sep 2025 17:50 UTC, decoded from the X post's snowflake ID; Hugging Face model cards and vLLM support landed the same day). Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.
+3. **DSA (2025-09-29)** - **no arXiv paper for the mechanism's launch.** The date is DeepSeek's official V3.2-Exp announcement (the URL slug `news250929` encodes it); the tech report PDF lives in the GitHub repo. DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the launch and so is a secondary reference, not the dated source.
 
-These flags appear in the UI on the affected cards (hover the ⚑). Two earlier flags — Bahdanau and Top-k, originally flagged because their arXiv abstract pages rendered without submission lines — were **cleared on 20 Aug 2026** by direct verification on the rendered pages ("[Submitted on 1 Sep 2014]", "[Submitted on 13 Jun 2021]"); their cards keep an ⓘ note recording the re-check.
+These flags appear in the UI on the affected cards (hover the ⚑). Two earlier flags - Bahdanau and Top-k, originally flagged because their arXiv abstract pages rendered without submission lines - were **cleared on 20 Aug 2026** by direct verification on the rendered pages ("[Submitted on 1 Sep 2014]", "[Submitted on 13 Jun 2021]"); their cards keep an ⓘ note recording the re-check.
 
 ### Date traps this timeline defuses
 
-- **DroPE** is Sakana AI's arXiv 2512.12167 — *not* DoPE "Denoising Rotary Position Embedding" (2511.09146) and *not* DPE (2504.18857). Three similarly-named papers.
+- **DroPE** is Sakana AI's arXiv 2512.12167 - *not* DoPE "Denoising Rotary Position Embedding" (2511.09146) and *not* DPE (2504.18857). Three similarly-named papers.
 - **YaRN** was submitted **31 Aug 2023** despite its September-looking arXiv ID (2309.00071).
-- **NTK-aware scaling has no paper** — the primary source is a Reddit post, four days after Position Interpolation hit arXiv.
-- **DSA has no arXiv entry** — cite the DeepSeek release.
+- **NTK-aware scaling has no paper** - the primary source is a Reddit post, four days after Position Interpolation hit arXiv.
+- **DSA has no arXiv entry** - cite the DeepSeek release.
 - **Gated DeltaNet's** real title is "Gated Delta Networks: Improving Mamba2 with Delta Rule".
-- **MQA is from 2019**, even though everyone remembers it as a 2022+ idea — launch and adoption differ by ~3 years.
-- **Learned absolute positional embeddings (2017-05-08) predate the Transformer (2017-06-12)** by a month — chronology surprises, and the timeline preserves it.
+- **MQA is from 2019**, even though everyone remembers it as a 2022+ idea - launch and adoption differ by ~3 years.
+- **Learned absolute positional embeddings (2017-05-08) predate the Transformer (2017-06-12)** by a month - chronology surprises, and the timeline preserves it.
 
 ## Architecture
 
@@ -85,10 +85,10 @@ attention-timeline/
 
 - Dates, paper titles, pros/cons, and "pick it when" text render *only* from `data/mechanisms.json`. Nothing is regenerated from model memory.
 - The "In plain words" analogies live in a separate file (`data/plain-explanations.json`), are visually distinct, and carry an explicit "not part of the verified dataset" disclaimer.
-- No card renders without at least 2 cons and a "pick it when" — the renderer raises a visible error banner instead.
+- No card renders without at least 2 cons and a "pick it when" - the renderer raises a visible error banner instead.
 - On every page load the app diffs each rendered `<time datetime>` against the JSON, checks strict chronological DOM order, and confirms all ⚑ flags are shown; the console logs `DATE-CHECK PASSED` or a visible error banner appears.
 
-**Pre-publication check:** `python3 scripts/verify.py` — confirms the JS data wrappers are byte-equivalent to the JSON, all gates hold, the three flags are present, and every date in this README's table matches `mechanisms.json`.
+**Pre-publication check:** `python3 scripts/verify.py` - confirms the JS data wrappers are byte-equivalent to the JSON, all gates hold, the three flags are present, and every date in this README's table matches `mechanisms.json`.
 
 ## Sources
 

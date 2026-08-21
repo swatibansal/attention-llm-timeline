@@ -1,4 +1,4 @@
-/* Static / lightly-animated SVG visuals — one renderer per mechanism id.
+/* Static / lightly-animated SVG visuals - one renderer per mechanism id.
    Interactive heavyweights (scaled-dot-product, rope, gqa, linear-attention,
    delta-rule) live in their own modules and register into the same map. */
 
@@ -37,7 +37,7 @@ const V = (function () {
     container.appendChild(c);
     return c;
   }
-  // deterministic pseudo-random in [0,1) — stable across loads
+  // deterministic pseudo-random in [0,1) - stable across loads
   function prand(i, j, seed) {
     const x = Math.sin((i + 1) * 127.1 + (j + 1) * 311.7 + (seed || 0) * 74.7) * 43758.5453;
     return x - Math.floor(x);
@@ -104,7 +104,7 @@ window.Visuals["bahdanau-attention"] = function (container) {
   draw();
   setInterval(draw, 1400);
   container.appendChild(svg);
-  V.caption(container, "As the decoder writes each target word, line thickness = softmax attention weight over the source. The decoder learned where to look — nobody drew these alignments by hand.");
+  V.caption(container, "As the decoder writes each target word, line thickness = softmax attention weight over the source. The decoder learned where to look - nobody drew these alignments by hand.");
 };
 
 /* ---------- 2. Learned absolute PE: the table that ends ---------- */
@@ -135,7 +135,7 @@ window.Visuals["learned-absolute-pe"] = function (container) {
   // position 20,000 falling off
   svg.appendChild(V.svgEl("rect", { x: 290, y: ty + 30, width: 120, height: 26, rx: 5, fill: "none", stroke: "#ff6b6b", "stroke-dasharray": "5 4" }));
   svg.appendChild(V.text(350, ty + 47, "position 20,000?", { "text-anchor": "middle", fill: "#ff6b6b" }));
-  svg.appendChild(V.text(290, ty + 74, "no row exists — an untrained", { "font-size": 10 }));
+  svg.appendChild(V.text(290, ty + 74, "no row exists - an untrained", { "font-size": 10 }));
   svg.appendChild(V.text(290, ty + 87, "random vector. Hard ceiling.", { "font-size": 10 }));
   container.appendChild(svg);
   V.caption(container, "A vocabulary of positions: each position index has its own learned vector, added to the token embedding. Ask for a position past the table and there is simply nothing there.");
@@ -192,7 +192,7 @@ window.Visuals["sinusoidal-pe"] = function (container) {
     });
   });
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "Fast and slow waves together give every position a unique fingerprint — defined at any length. Slide past the shaded region: the fingerprint still exists, but the model never learned to use it.");
+  V.caption(container, "Fast and slow waves together give every position a unique fingerprint - defined at any length. Slide past the shaded region: the fingerprint still exists, but the model never learned to use it.");
 };
 
 /* ---------- Transformer-XL: cached segment + relative ruler ---------- */
@@ -201,12 +201,12 @@ window.Visuals["transformer-xl"] = function (container) {
   const W = 470, H = 190, tokW = 24, y0 = 46;
   const svg = V.svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W });
   // segment 1 (cached, frozen)
-  svg.appendChild(V.text(24, 30, "segment 1 — cached, frozen (no gradients)", { "font-size": 9, fill: "#4ecdc4" }));
+  svg.appendChild(V.text(24, 30, "segment 1 - cached, frozen (no gradients)", { "font-size": 9, fill: "#4ecdc4" }));
   for (let i = 0; i < 8; i++) {
     svg.appendChild(V.svgEl("rect", { x: 24 + i * tokW, y: y0, width: tokW - 3, height: 22, rx: 3, fill: "#12303a", stroke: "#4ecdc4", "stroke-dasharray": "3 2" }));
   }
   // segment 2 (live)
-  svg.appendChild(V.text(250, 30, "segment 2 — being processed", { "font-size": 9, fill: "#e6edf3" }));
+  svg.appendChild(V.text(250, 30, "segment 2 - being processed", { "font-size": 9, fill: "#e6edf3" }));
   for (let i = 0; i < 8; i++) {
     svg.appendChild(V.svgEl("rect", { x: 250 + i * tokW, y: y0, width: tokW - 3, height: 22, rx: 3, fill: "#1c2330", stroke: "#9aa7b4" }));
   }
@@ -227,9 +227,9 @@ window.Visuals["transformer-xl"] = function (container) {
   svg.appendChild(V.text(280, ry, "0 1 2 3 …   0 1 2 3 …  ✗", { "font-size": 9, fill: "#ff6b6b", "font-family": "monospace" }));
   svg.appendChild(V.text(24, ry + 20, "relative distances (valid across segments):", { "font-size": 9, fill: "#6bcb77" }));
   svg.appendChild(V.text(280, ry + 20, "…  −3 −2 −1  me  ✓", { "font-size": 9, fill: "#6bcb77", "font-family": "monospace" }));
-  svg.appendChild(V.text(24, ry + 44, "Jan 2019: position goes relative, the past becomes a cache — both ideas outlive the model.", { "font-size": 9, fill: "#9aa7b4" }));
+  svg.appendChild(V.text(24, ry + 44, "Jan 2019: position goes relative, the past becomes a cache - both ideas outlive the model.", { "font-size": 9, fill: "#9aa7b4" }));
   container.appendChild(svg);
-  V.caption(container, "The previous segment stays visible as frozen memory, and attention scores depend on how far back a token is — not on coordinates that reset every segment. Extends context; doesn't shrink the bill.");
+  V.caption(container, "The previous segment stays visible as frozen memory, and attention scores depend on how far back a token is - not on coordinates that reset every segment. Extends context; doesn't shrink the bill.");
 };
 
 /* ---------- 5. Sparse Transformer: strided vs fixed masks ---------- */
@@ -260,7 +260,7 @@ window.Visuals["sparse-transformer"] = function (container) {
     b.addEventListener("click", () => draw(mode));
     c.appendChild(b);
   });
-  V.caption(container, "Only the lit cells are computed — a local band plus a hand-drawn stencil, O(n·√n) instead of O(n²). Any pair still connects within a few layers, but the stencil is a guess, not a learned choice.");
+  V.caption(container, "Only the lit cells are computed - a local band plus a hand-drawn stencil, O(n·√n) instead of O(n²). Any pair still connects within a few layers, but the stencil is a guess, not a learned choice.");
 };
 
 /* ---------- 6. MQA: shared K/V ---------- */
@@ -296,9 +296,9 @@ window.Visuals["mqa"] = function (container) {
   svg.appendChild(V.svgEl("rect", { x: 85, y: 168, width: 160, height: 12, rx: 3, fill: "#9aa7b4" }));
   svg.appendChild(V.text(250, 178, "8×", { "font-size": 10 }));
   svg.appendChild(V.svgEl("rect", { x: 85, y: 186, width: 20, height: 12, rx: 3, fill: "#ffd166" }));
-  svg.appendChild(V.text(110, 196, "1× — an 8× shrink", { "font-size": 10, fill: "#ffd166" }));
+  svg.appendChild(V.text(110, 196, "1× - an 8× shrink", { "font-size": 10, fill: "#ffd166" }));
   container.appendChild(svg);
-  V.caption(container, "Eight query heads keep asking different questions, but they now all consult the same single K/V notebook. The cache shrinks by the head count — and the heads lose the ability to remember differently.");
+  V.caption(container, "Eight query heads keep asking different questions, but they now all consult the same single K/V notebook. The cache shrinks by the head count - and the heads lose the ability to remember differently.");
 };
 
 /* ---------- 7. Sliding window: band + receptive-field cone ---------- */
@@ -337,7 +337,7 @@ window.Visuals["sliding-window"] = function (container) {
   const slider = V.htmlEl("input", { type: "range", min: 2, max: 12, value: 4 });
   slider.addEventListener("input", () => { lbl.textContent = "window w = " + slider.value; draw(+slider.value); });
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "Each token attends only inside the band — O(n·w). Distant information arrives only by relaying through layers (the cone): possible, but lossy, like a game of telephone.");
+  V.caption(container, "Each token attends only inside the band - O(n·w). Distant information arrives only by relaying through layers (the cone): possible, but lossy, like a game of telephone.");
 };
 
 /* ---------- 9. Top-k: zeroing the tail ---------- */
@@ -358,7 +358,7 @@ window.Visuals["topk-attention"] = function (container) {
     bars.push(b);
   });
   svg.appendChild(V.svgEl("line", { x1: 14, y1: 110, x2: 16 + n * bw, y2: 110, stroke: "#2d3646" }));
-  svg.appendChild(V.text(16, 126, "softmax weights, sorted — mass concentrates in a few winners", { "font-size": 10 }));
+  svg.appendChild(V.text(16, 126, "softmax weights, sorted - mass concentrates in a few winners", { "font-size": 10 }));
   const keptLbl = V.text(16, 148, "", { fill: "#e6edf3" });
   svg.appendChild(keptLbl);
   container.appendChild(svg);
@@ -374,12 +374,12 @@ window.Visuals["topk-attention"] = function (container) {
       if (!drop) kept += probs[i];
     });
     lbl.textContent = "k = " + k;
-    keptLbl.textContent = "attention mass kept: " + (kept * 100).toFixed(1) + "% — the output barely moves until k gets tiny";
+    keptLbl.textContent = "attention mass kept: " + (kept * 100).toFixed(1) + "% - the output barely moves until k gets tiny";
   }
   slider.addEventListener("input", update);
   update();
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "Keep only the k largest scores and renormalize. The tail carried almost nothing — the empirical fact behind every learned-sparsity method after 2021. (You still computed every score to find the winners: memory saved, FLOPs not.)");
+  V.caption(container, "Keep only the k largest scores and renormalize. The tail carried almost nothing - the empirical fact behind every learned-sparsity method after 2021. (You still computed every score to find the winners: memory saved, FLOPs not.)");
 };
 
 /* ---------- 12. ALiBi: distance penalty + extrapolation chart ---------- */
@@ -428,7 +428,7 @@ window.Visuals["alibi"] = function (container) {
     draw(s);
   });
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "No position vectors at all — scores just fade with distance, a different fixed slope per head. Perplexity stays flat past training length (the paper's title is the result), but distant tokens are structurally muffled.");
+  V.caption(container, "No position vectors at all - scores just fade with distance, a different fixed slope per head. Perplexity stays flat past training length (the paper's title is the result), but distant tokens are structurally muffled.");
 };
 
 /* ---------- 13. FlashAttention: memory hierarchy ---------- */
@@ -464,7 +464,7 @@ window.Visuals["flash-attention"] = function (container) {
   svg.appendChild(V.text(352, 126, "Flash: 2–4× faster,", { "font-size": 9, fill: "#ff9f43" }));
   svg.appendChild(V.text(352, 138, "same exact output", { "font-size": 9, fill: "#ff9f43" }));
   container.appendChild(svg);
-  V.caption(container, "The slowness was never the arithmetic — it was hauling an n×n matrix to and from big slow memory. Compute in small tiles inside fast on-chip memory, keep a running softmax, and never write the matrix at all. Exact result, radically cheaper.");
+  V.caption(container, "The slowness was never the arithmetic - it was hauling an n×n matrix to and from big slow memory. Compute in small tiles inside fast on-chip memory, keep a running softmax, and never write the matrix at all. Exact result, radically cheaper.");
 };
 
 /* ---------- 15. Position Interpolation: squeeze the number line ---------- */
@@ -475,7 +475,7 @@ window.Visuals["position-interpolation"] = function (container) {
   svg.appendChild(V.text(x0, 20, "trained range: positions 0 … 2048", { fill: "#4ecdc4" }));
   svg.appendChild(V.svgEl("line", { x1: x0, y1: 34, x2: x0 + lineW * 0.5, y2: 34, stroke: "#4ecdc4", "stroke-width": 3 }));
   svg.appendChild(V.svgEl("line", { x1: x0 + lineW * 0.5, y1: 34, x2: x0 + lineW, y2: 34, stroke: "#ff6b6b", "stroke-width": 3, "stroke-dasharray": "5 4" }));
-  svg.appendChild(V.text(x0 + lineW * 0.5 + 6, 26, "2049 … 4096: never seen — extrapolation explodes", { "font-size": 9, fill: "#ff6b6b" }));
+  svg.appendChild(V.text(x0 + lineW * 0.5 + 6, 26, "2049 … 4096: never seen - extrapolation explodes", { "font-size": 9, fill: "#ff6b6b" }));
   const dotsG = V.svgEl("g");
   svg.appendChild(dotsG);
   svg.appendChild(V.text(x0, 84, "PI: relabel so everything fits inside the trained range", { fill: "#e6edf3" }));
@@ -487,7 +487,7 @@ window.Visuals["position-interpolation"] = function (container) {
     dotsG.appendChild(d);
     dots.push(d);
   }
-  svg.appendChild(V.text(x0, 130, "position 4096 now presents itself as “position 2048” — dense spacing, then a short fine-tune", { "font-size": 9 }));
+  svg.appendChild(V.text(x0, 130, "position 4096 now presents itself as “position 2048” - dense spacing, then a short fine-tune", { "font-size": 9 }));
   let squeezed = false;
   container.appendChild(svg);
   const c = V.controls(container);
@@ -501,7 +501,7 @@ window.Visuals["position-interpolation"] = function (container) {
     btn.textContent = squeezed ? "restore ↑" : "squeeze ↓";
   });
   c.appendChild(btn);
-  V.caption(container, "Don't visit unknown positions — shrink the map. The cost of squeezing: neighboring positions get positionally closer, blurring the fine local distinctions the model relied on.");
+  V.caption(container, "Don't visit unknown positions - shrink the map. The cost of squeezing: neighboring positions get positionally closer, blurring the fine local distinctions the model relied on.");
 };
 
 /* ---------- 16. NTK-aware: selective stretching ---------- */
@@ -519,7 +519,7 @@ window.Visuals["ntk-aware"] = function (container) {
     svg.appendChild(b);
     ntkBars.push({ el: b, baseH, i });
   }
-  svg.appendChild(V.text(20, 136, "all bands halved — detail lost", { "font-size": 9, fill: "#ff6b6b" }));
+  svg.appendChild(V.text(20, 136, "all bands halved - detail lost", { "font-size": 9, fill: "#ff6b6b" }));
   const noteLbl = V.text(250, 136, "fast bands intact, slow bands stretched", { "font-size": 9, fill: "#4ecdc4" });
   svg.appendChild(noteLbl);
   svg.appendChild(V.text(20, 158, "← high frequency (fine local detail)      low frequency (coarse global position) →", { "font-size": 9 }));
@@ -539,7 +539,7 @@ window.Visuals["ntk-aware"] = function (container) {
     });
   });
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "One line of code: grow RoPE's base so slow frequencies stretch to cover more context while fast ones — the model's fine-detail ruler — stay nearly intact. Zero fine-tuning. Posted on Reddit, four days after PI hit arXiv.");
+  V.caption(container, "One line of code: grow RoPE's base so slow frequencies stretch to cover more context while fast ones - the model's fine-detail ruler - stay nearly intact. Zero fine-tuning. Posted on Reddit, four days after PI hit arXiv.");
 };
 
 /* ---------- 17. YaRN: three bands + ppl curves ---------- */
@@ -580,7 +580,7 @@ window.Visuals["yarn"] = function (container) {
     svg.appendChild(V.text(cx + cw + 2 - 34, cy + 14 + ci * 12, cv.name, { "font-size": 9, fill: cv.color }));
   });
   container.appendChild(svg);
-  V.caption(container, "NTK-by-parts: decide per frequency band — the fast bands that finished many rotations are left alone, the slow ones are interpolated, with a smooth ramp between. YaRN's curve stays low the longest; the price is more knobs to misconfigure.");
+  V.caption(container, "NTK-by-parts: decide per frequency band - the fast bands that finished many rotations are left alone, the slow ones are interpolated, with a smooth ramp between. YaRN's curve stays low the longest; the price is more knobs to misconfigure.");
 };
 
 /* ---------- 18. Attention sinks: the blazing first column ---------- */
@@ -606,7 +606,7 @@ window.Visuals["attention-sinks"] = function (container) {
   for (let i = 0; i < 6; i++) svg.appendChild(V.svgEl("rect", { x: sx + 70 + i * 13, y: sy, width: 11, height: 14, fill: "#2d3646", rx: 2 }));
   for (let i = 0; i < 8; i++) svg.appendChild(V.svgEl("rect", { x: sx + 155 + i * 13, y: sy, width: 11, height: 14, fill: "#4ecdc4", rx: 2 }));
   svg.appendChild(V.text(sx, sy + 28, "pinned", { "font-size": 8, fill: "#ffd166" }));
-  svg.appendChild(V.text(sx + 70, sy + 28, "evicted — gone forever", { "font-size": 8, fill: "#6e7b8a" }));
+  svg.appendChild(V.text(sx + 70, sy + 28, "evicted - gone forever", { "font-size": 8, fill: "#6e7b8a" }));
   svg.appendChild(V.text(sx + 155, sy + 28, "live window", { "font-size": 8, fill: "#4ecdc4" }));
   // ppl trace
   const cy2 = sy + 44, cw = 220;
@@ -633,7 +633,7 @@ window.Visuals["attention-sinks"] = function (container) {
     flat.setAttribute("opacity", cb.checked ? 0.25 : 1);
   });
   c.appendChild(label);
-  V.caption(container, "Softmax must spend 100% of its budget, so models dump the surplus on the first tokens — content irrelevant. Pin those ~4 tokens forever next to the window and streaming is stable for millions of tokens. Note the gray cells: the evicted middle is not remembered, it's gone.");
+  V.caption(container, "Softmax must spend 100% of its budget, so models dump the surplus on the first tokens - content irrelevant. Pin those ~4 tokens forever next to the window and streaming is stable for millions of tokens. Note the gray cells: the evicted middle is not remembered, it's gone.");
 };
 
 /* ---------- Mamba: selectivity dials ---------- */
@@ -687,7 +687,7 @@ window.Visuals["mamba"] = function (container) {
     forgetNeedle.setAttribute("y2", 78 - Math.cos(f) * 14);
   }, 900);
   container.appendChild(svg);
-  V.caption(container, "No attention anywhere: a fixed-size recurrent state flows forward, and — the new part — every token adjusts its own write and forget dials. Content-dependent memory without ever looking back. Its ceiling is the same as linear attention's: nothing can be retrieved verbatim.");
+  V.caption(container, "No attention anywhere: a fixed-size recurrent state flows forward, and - the new part - every token adjusts its own write and forget dials. Content-dependent memory without ever looking back. Its ceiling is the same as linear attention's: nothing can be retrieved verbatim.");
 };
 
 /* ---------- 19. MLA: the latent funnel ---------- */
@@ -713,7 +713,7 @@ window.Visuals["mla"] = function (container) {
     svg.appendChild(V.svgEl("rect", { x: 270, y: 16 + i * 26, width: 96, height: 20, rx: 3, fill: "#1c2330", stroke: "#4ecdc4" }));
     svg.appendChild(V.text(318, 30 + i * 26, "head " + (i + 1) + " (read)", { "text-anchor": "middle", "font-size": 9 }));
   }
-  svg.appendChild(V.text(216, 132, "decompress on the fly — matrices absorbed, nearly free", { "font-size": 8, fill: "#4ecdc4" }));
+  svg.appendChild(V.text(216, 132, "decompress on the fly - matrices absorbed, nearly free", { "font-size": 8, fill: "#4ecdc4" }));
   // RoPE side pipe
   svg.appendChild(V.svgEl("path", { d: "M 65 120 C 65 160 318 160 318 120", fill: "none", stroke: "#a78bfa", "stroke-width": 2, "stroke-dasharray": "6 4" }));
   svg.appendChild(V.text(150, 156, "decoupled RoPE pipe (position bypasses the funnel)", { "font-size": 8, fill: "#a78bfa" }));
@@ -727,7 +727,7 @@ window.Visuals["mla"] = function (container) {
   svg.appendChild(V.svgEl("rect", { x: bx, y: 84, width: 6, height: 11, rx: 2, fill: "#ffd166" }));
   svg.appendChild(V.text(bx, 108, "MLA ~7%", { "font-size": 8, fill: "#ffd166" }));
   container.appendChild(svg);
-  V.caption(container, "All heads' K and V are jointly squeezed into one small latent vector — only that is cached (~93% smaller) — then fanned back out per head at read time. RoPE refuses to commute with the compression, so position travels through its own small bypass pipe.");
+  V.caption(container, "All heads' K and V are jointly squeezed into one small latent vector - only that is cached (~93% smaller) - then fanned back out per head at read time. RoPE refuses to commute with the compression, so position travels through its own small bypass pipe.");
 };
 
 /* ---------- 20. Parallelized DeltaNet: folding the chain ---------- */
@@ -735,7 +735,7 @@ window.Visuals["mla"] = function (container) {
 window.Visuals["parallel-deltanet"] = function (container) {
   const W = 470, H = 190;
   const svg = V.svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W });
-  svg.appendChild(V.text(20, 18, "2021: strictly sequential — each state edit waits for the previous", { "font-size": 10, fill: "#ff6b6b" }));
+  svg.appendChild(V.text(20, 18, "2021: strictly sequential - each state edit waits for the previous", { "font-size": 10, fill: "#ff6b6b" }));
   for (let i = 0; i < 9; i++) {
     svg.appendChild(V.svgEl("rect", { x: 20 + i * 48, y: 26, width: 34, height: 22, rx: 4, fill: "#1c2330", stroke: "#ff6b6b" }));
     svg.appendChild(V.text(37 + i * 48, 41, "S" + (i + 1), { "text-anchor": "middle", "font-size": 9 }));
@@ -748,7 +748,7 @@ window.Visuals["parallel-deltanet"] = function (container) {
       svg.appendChild(V.svgEl("rect", { x: 28 + chunk * 150 + i * 42, y: 93, width: 34, height: 22, rx: 4, fill: "#1c2330", stroke: "#6bcb77" }));
       svg.appendChild(V.text(45 + chunk * 150 + i * 42, 108, "S" + (chunk * 3 + i + 1), { "text-anchor": "middle", "font-size": 9 }));
     }
-    svg.appendChild(V.text(24 + chunk * 150, 136, "chunk " + (chunk + 1) + " — computed together", { "font-size": 8, fill: "#6bcb77" }));
+    svg.appendChild(V.text(24 + chunk * 150, 136, "chunk " + (chunk + 1) + " - computed together", { "font-size": 8, fill: "#6bcb77" }));
   }
   svg.appendChild(V.text(20, 162, "training throughput at 1.3B scale:", { "font-size": 10 }));
   svg.appendChild(V.svgEl("rect", { x: 220, y: 152, width: 18, height: 12, rx: 2, fill: "#ff6b6b" }));
@@ -756,7 +756,7 @@ window.Visuals["parallel-deltanet"] = function (container) {
   svg.appendChild(V.svgEl("rect", { x: 220, y: 170, width: 170, height: 12, rx: 2, fill: "#6bcb77" }));
   svg.appendChild(V.text(394, 180, "parallel", { "font-size": 8 }));
   container.appendChild(svg);
-  V.caption(container, "The delta rule's edits looked inherently one-at-a-time — which kept the 2021 idea unusable for three years. Reformulated as chunked Householder products, the identical math trains in parallel. The idea waited for a trainability trick, not for correctness.");
+  V.caption(container, "The delta rule's edits looked inherently one-at-a-time - which kept the 2021 idea unusable for three years. Reformulated as chunked Householder products, the identical math trains in parallel. The idea waited for a trainability trick, not for correctness.");
 };
 
 /* ---------- 21. Gated DeltaNet: fade knob + precision pen ---------- */
@@ -802,7 +802,7 @@ window.Visuals["gated-deltanet"] = function (container) {
   deltaCb.addEventListener("change", update);
   update();
   c.appendChild(l1); c.appendChild(l2);
-  V.caption(container, "Two controls a memory always needed: a learned fade (Mamba2's gift) and error-correcting writes (the delta rule's gift). Toggle either off to see its failure mode. Still a fixed-size lossy state — which is why it ships interleaved with exact attention layers.");
+  V.caption(container, "Two controls a memory always needed: a learned fade (Mamba2's gift) and error-correcting writes (the delta rule's gift). Toggle either off to see its failure mode. Still a fixed-size lossy state - which is why it ships interleaved with exact attention layers.");
 };
 
 /* ---------- 22. NSA: three branches merging ---------- */
@@ -833,7 +833,7 @@ window.Visuals["nsa"] = function (container) {
   svg.appendChild(V.svgEl("rect", { x: 150, y: 176, width: 176, height: 10, rx: 2, fill: "#a78bfa" }));
   svg.appendChild(V.text(330, 184, "NSA ~11× faster", { "font-size": 8, fill: "#a78bfa" }));
   container.appendChild(svg);
-  V.caption(container, "Three reading habits trained together — chapter summaries, learned page selection (GPU-friendly whole blocks, not scattered tokens), and the current page — merged by a learned gate. Sparsity as a trained skill, not a bolted-on rule.");
+  V.caption(container, "Three reading habits trained together - chapter summaries, learned page selection (GPU-friendly whole blocks, not scattered tokens), and the current page - merged by a learned gate. Sparsity as a trained skill, not a bolted-on rule.");
 };
 
 /* ---------- Qwen3-Next: the hybrid layer stack ---------- */
@@ -855,9 +855,9 @@ window.Visuals["qwen3-next"] = function (container) {
   }
   svg.appendChild(V.text(376, 54, "… ×12", { "font-size": 12, fill: "#9aa7b4" }));
   svg.appendChild(V.svgEl("rect", { x: 20, y: 86, width: 12, height: 12, rx: 2, fill: "#6bcb77", opacity: 0.7 }));
-  svg.appendChild(V.text(38, 96, "Gated DeltaNet — flat memory, no KV cache growth", { "font-size": 9 }));
+  svg.appendChild(V.text(38, 96, "Gated DeltaNet - flat memory, no KV cache growth", { "font-size": 9 }));
   svg.appendChild(V.svgEl("rect", { x: 20, y: 104, width: 12, height: 12, rx: 2, fill: "#ff6b6b" }));
-  svg.appendChild(V.text(38, 114, "gated full attention — exact retrieval, pays the bill", { "font-size": 9 }));
+  svg.appendChild(V.text(38, 114, "gated full attention - exact retrieval, pays the bill", { "font-size": 9 }));
   // comparison bars
   const bx = 20, by = 140;
   svg.appendChild(V.text(bx, by - 4, "KV cache at 262K context (illustrative):", { "font-size": 9 }));
@@ -866,8 +866,8 @@ window.Visuals["qwen3-next"] = function (container) {
   svg.appendChild(V.svgEl("rect", { x: bx + 150, y: by + 4, width: 55, height: 10, rx: 2, fill: "#ffd166" }));
   svg.appendChild(V.text(bx + 210, by + 13, "hybrid: only ¼ of layers cache", { "font-size": 8, fill: "#ffd166" }));
   svg.appendChild(V.svgEl("rect", { x: bx + 150, y: by + 20, width: 4, height: 10, rx: 1, fill: "#6bcb77" }));
-  svg.appendChild(V.text(bx + 160, by + 29, "all linear — cheapest, but nothing retrieves verbatim", { "font-size": 8, fill: "#6bcb77" }));
-  svg.appendChild(V.text(bx, by + 52, "attention is no longer an identity — it's a per-layer budget line.", { "font-size": 9.5, fill: "#e6edf3" }));
+  svg.appendChild(V.text(bx + 160, by + 29, "all linear - cheapest, but nothing retrieves verbatim", { "font-size": 8, fill: "#6bcb77" }));
+  svg.appendChild(V.text(bx, by + 52, "attention is no longer an identity - it's a per-layer budget line.", { "font-size": 9.5, fill: "#e6edf3" }));
   container.appendChild(svg);
   V.caption(container, "Three cheap linear layers for every exact one: most of the stack runs on flat memory, and the few full-attention layers supply the verbatim recall linear memories can't. The trade-off every card above wrestled with, resolved as an allocation.");
 };
@@ -898,13 +898,13 @@ window.Visuals["dsa"] = function (container) {
   let p = 100;
   const iv = setInterval(() => {
     p -= 2;
-    if (p <= 50) { p = 50; clearInterval(iv); price.textContent = "50% — the bill, on an actual invoice"; }
+    if (p <= 50) { p = 50; clearInterval(iv); price.textContent = "50% - the bill, on an actual invoice"; }
     else price.textContent = p + "%";
   }, 60);
-  svg.appendChild(V.text(240, 126, "retrofit: continued training on dense V3.1 —", { "font-size": 9 }));
+  svg.appendChild(V.text(240, 126, "retrofit: continued training on dense V3.1 -", { "font-size": 9 }));
   svg.appendChild(V.text(240, 140, "the expensive teacher must exist first", { "font-size": 9 }));
   container.appendChild(svg);
-  V.caption(container, "NSA needs pretraining from scratch; DSA retrofits. A tiny scorer, distilled from the dense model's own attention, picks ~2,048 tokens out of 128K — and full attention touches only those. Overnight, API prices halved.");
+  V.caption(container, "NSA needs pretraining from scratch; DSA retrofits. A tiny scorer, distilled from the dense model's own attention, picks ~2,048 tokens out of 128K - and full attention touches only those. Overnight, API prices halved.");
 };
 
 /* ---------- 24. DroPE: take the training wheels off ---------- */
@@ -935,7 +935,7 @@ window.Visuals["drope"] = function (container) {
   const droBar = V.svgEl("rect", { x: 20, y: ry + 40, width: 12, height: 12, rx: 2, fill: "#4ecdc4" });
   svg.appendChild(droBar);
   droBar.appendChild(V.svgEl("animate", { attributeName: "width", values: "12;384", dur: "2.5s", fill: "freeze" }));
-  svg.appendChild(V.text(20, ry + 66, "DroPE: ~32× and counting — if it holds", { "font-size": 8, fill: "#4ecdc4" }));
+  svg.appendChild(V.text(20, ry + 66, "DroPE: ~32× and counting - if it holds", { "font-size": 8, fill: "#4ecdc4" }));
   container.appendChild(svg);
-  V.caption(container, "Train normally with RoPE, then remove it entirely — the loss spikes, then anneals flat under gentle retraining. The causal mask plus learned geometry carry position implicitly. If this holds, explicit positional encoding was scaffolding all along.");
+  V.caption(container, "Train normally with RoPE, then remove it entirely - the loss spikes, then anneals flat under gentle retraining. The causal mask plus learned geometry carry position implicitly. If this holds, explicit positional encoding was scaffolding all along.");
 };

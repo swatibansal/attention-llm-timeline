@@ -2,7 +2,7 @@
 
 Every attention mechanism from 2014 to 2025, ordered **strictly by launch date**, each presented as the answer to a problem that existed at that moment - with honest pros, cons, and "when you'd pick it". An independent research timeline of how the field paid down attention's two bills: O(n²) compute and the ever-growing KV cache.
 
-**Live site:** _(add Netlify URL after deploy)_
+**Live site:** https://attention-llm-timeline.netlify.app/
 
 ## Running it
 

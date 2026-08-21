@@ -33,7 +33,7 @@ Every date is the **arXiv v1 submission date**, read from the arXiv abstract pag
 | FlashAttention | 2022-05-27 | arXiv 2205.14135 |
 | GQA | 2023-05-22 | arXiv 2305.13245 |
 | Position Interpolation | 2023-06-27 | arXiv 2306.15595 |
-| NTK-aware scaling | 2023-06-30 | Reddit r/LocalLLaMA (u/bloc97) ⚑ |
+| NTK-aware scaling | 2023-06-29 | Reddit r/LocalLLaMA (u/bloc97) ⚑ |
 | YaRN | 2023-08-31 | arXiv 2309.00071 (submitted 31 Aug despite the 2309 ID) |
 | Attention sinks | 2023-09-29 | arXiv 2309.17453 |
 | Mamba | 2023-12-01 | arXiv 2312.00752 |
@@ -47,8 +47,8 @@ Every date is the **arXiv v1 submission date**, read from the arXiv abstract pag
 
 ### The three ⚑ flags, and what they mean
 
-1. **NTK-aware scaling (2023-06-30)** - **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), dated ~30 Jun 2023 with ±1 day of timezone ambiguity, corroborated by contemporaneous notes and GitHub issues. Citing the Reddit post is the honest citation; there is no arXiv version.
-2. **Qwen3-Next (2025-09-11)** - **a model release, not a paper.** The date is the official Alibaba Qwen announcement (11 Sep 2025 17:50 UTC, decoded from the X post's snowflake ID; Hugging Face model cards and vLLM support landed the same day). Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.
+1. **NTK-aware scaling (2023-06-29)** - **not a paper.** It is a Reddit post on r/LocalLLaMA by u/bloc97 (Bowen Peng, later first author of YaRN), posted 29 Jun 2023 16:28 UTC (`created_utc` 1688026889, verified from the archived post's metadata on 2026-08-21) - two days after Position Interpolation hit arXiv. Citing the Reddit post is the honest citation; there is no arXiv version.
+2. **Qwen3-Next (2025-09-11)** - **a model release, not a paper.** The date is the official public Alibaba Qwen announcement (11 Sep 2025 17:50 UTC, decoded from the X post's snowflake ID; vLLM support posted the same day). Artifact dates are distinguished deliberately: the Hugging Face repo was created 9 Sep 2025 per repo metadata, with pre-announcement visibility unknown. Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.
 3. **DSA (2025-09-29)** - **no arXiv paper for the mechanism's launch.** The date is DeepSeek's official V3.2-Exp announcement (the URL slug `news250929` encodes it); the tech report PDF lives in the GitHub repo. DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the launch and so is a secondary reference, not the dated source.
 
 These flags appear in the UI on the affected cards (hover the ⚑). Two earlier flags - Bahdanau and Top-k, originally flagged because their arXiv abstract pages rendered without submission lines - were **cleared on 20 Aug 2026** by direct verification on the rendered pages ("[Submitted on 1 Sep 2014]", "[Submitted on 13 Jun 2021]"); their cards keep an ⓘ note recording the re-check.
@@ -57,7 +57,7 @@ These flags appear in the UI on the affected cards (hover the ⚑). Two earlier 
 
 - **DroPE** is Sakana AI's arXiv 2512.12167 - *not* DoPE "Denoising Rotary Position Embedding" (2511.09146) and *not* DPE (2504.18857). Three similarly-named papers.
 - **YaRN** was submitted **31 Aug 2023** despite its September-looking arXiv ID (2309.00071).
-- **NTK-aware scaling has no paper** - the primary source is a Reddit post, four days after Position Interpolation hit arXiv.
+- **NTK-aware scaling has no paper** - the primary source is a Reddit post, two days after Position Interpolation hit arXiv.
 - **DSA has no arXiv entry** - cite the DeepSeek release.
 - **Gated DeltaNet's** real title is "Gated Delta Networks: Improving Mamba2 with Delta Rule".
 - **MQA is from 2019**, even though everyone remembers it as a 2022+ idea - launch and adoption differ by ~3 years.

@@ -64,5 +64,5 @@ window.Visuals["rope"] = function (container) {
   c.appendChild(sDist); c.appendChild(lblDist);
   update();
 
-  V.caption(container, "Each dimension pair spins at its own frequency - position becomes rotation. Move both tokens together: every Δ angle is unchanged, so attention sees only relative position. Now grow the distance past the trained length and watch the fast dial wrap: that aliasing is exactly why RoPE fails to extrapolate - and why PI, NTK, YaRN, and DroPE exist.");
+  V.caption(container, "Each dimension pair spins at its own frequency - position becomes rotation. Move both tokens together: every Δ angle is unchanged, so attention sees only relative position. Now grow the distance past the trained length and watch the fast dial wrap: that aliasing is why vanilla RoPE extrapolation is unreliable beyond training length - and why PI, NTK, YaRN, and DroPE exist.");
 };

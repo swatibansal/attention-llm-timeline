@@ -5,7 +5,7 @@ window.MECHANISMS_DATA = {
     "generated": "2026-08-20",
     "datePolicy": "Every 'date' is the arXiv v1 submission date read from the arXiv abstract page's '[Submitted on ...]' line, except entries whose 'dateSourceType' is not 'arxiv-v1' (see 'dateNote'). Timeline order is strictly by 'date'.",
     "verificationFlags": [
-      "ntk-aware: Reddit post, dated ~30 Jun 2023 via secondary sources (rosinality notes 2023-07-01, HF TGI issue #512); +/-1 day timezone ambiguity.",
+      "ntk-aware: Reddit post, not a paper; created_utc 1688026889 = 29 Jun 2023 16:28 UTC (archived post metadata via PullPush, verified 2026-08-21). Earlier ~30 Jun estimate from secondary sources corrected.",
       "dsa: not an arXiv paper; date is the official DeepSeek announcement (URL slug news250929). DSA is also described in the later DeepSeek-V3.2 report (arXiv 2512.02556, v1 2 Dec 2025), which postdates the mechanism's launch.",
       "CLEARED 2026-08-20: bahdanau-attention and topk-attention were originally flagged because the arXiv abstract pages rendered without their submission lines; both lines now verified directly on the rendered pages ('[Submitted on 1 Sep 2014]', '[Submitted on 13 Jun 2021]')."
     ]
@@ -33,7 +33,7 @@ window.MECHANISMS_DATA = {
       "id": "year-of-length",
       "years": "2023",
       "title": "Act IV - The year of length",
-      "story": "ChatGPT makes context length a product feature. GQA becomes the serving default. RoPE turns out not to extrapolate, so a stretching industry appears in months: Position Interpolation (June), NTK-aware scaling (a Reddit post, four days later), YaRN (August). StreamingLLM notices softmax was hiding attention sinks in the first tokens all along. The field wants length, cheaply, on models it already trained."
+      "story": "ChatGPT makes context length a product feature. GQA becomes the serving default. Vanilla RoPE extrapolation turns out to be unreliable beyond training length, so a stretching industry appears in months: Position Interpolation (June), NTK-aware scaling (a Reddit post, two days later), YaRN (August). StreamingLLM notices softmax was hiding attention sinks in the first tokens all along. The field wants length, cheaply, on models it already trained."
     },
     {
       "id": "memory-strikes-back",
@@ -127,7 +127,7 @@ window.MECHANISMS_DATA = {
       ],
       "cons": [
         "Compute is O(n^2): 1K tokens is a 1M-entry matrix; 100K tokens is 10B entries per layer per head.",
-        "KV cache grows linearly per token, per layer, per head: at 32K context a single user costs gigabytes; serving is a RAM business.",
+        "The KV cache - an autoregressive inference cost: every past token's keys and values are kept in GPU memory to generate the next token - grows linearly per token, per layer, per head. At 32K context a single user costs gigabytes; serving is a RAM business.",
         "Softmax must distribute mass over everything - later shown to create attention-sink pathologies.",
         "Every mechanism after this one exists because of this bill."
       ],
@@ -233,7 +233,7 @@ window.MECHANISMS_DATA = {
     },
     {
       "id": "sliding-window",
-      "name": "Sliding window attention",
+      "name": "Sliding window + global attention (Longformer)",
       "family": "sparsity",
       "era": "first-bill",
       "date": "2020-04-10",
@@ -258,7 +258,7 @@ window.MECHANISMS_DATA = {
     },
     {
       "id": "linear-attention",
-      "name": "Linear attention (softmax removal)",
+      "name": "Linear attention (kernelized / recurrent form)",
       "family": "linear",
       "era": "first-bill",
       "date": "2020-06-29",
@@ -323,7 +323,7 @@ window.MECHANISMS_DATA = {
         "Won the ecosystem: LLaMA, Qwen, DeepSeek, Mistral - the default of the modern era, with a hundred extensions built on it."
       ],
       "cons": [
-        "Does not extrapolate: run past trained length and unseen rotation angles wreck perplexity - the flaw that spawned PI, NTK, YaRN, and eventually DroPE.",
+        "Vanilla RoPE extrapolation is unreliable beyond training length: unseen rotation angles sharply degrade perplexity - the flaw that spawned PI, NTK, YaRN, and eventually DroPE.",
         "Trained to 32K means tested to 32K; degradation quietly starts earlier (8-16K in practice).",
         "Low-rank compression schemes (MLA) had to engineer around it - RoPE does not commute with compression, forcing a decoupled RoPE path."
       ],
@@ -363,11 +363,11 @@ window.MECHANISMS_DATA = {
       "dateSourceType": "arxiv-v1",
       "paper": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation (Press, Smith, Lewis)",
       "link": "https://arxiv.org/abs/2108.12409",
-      "problem": "Every positional scheme so far collapses past its training length. Can a model trained at 1K run at 16K without ever seeing 16K?",
+      "problem": "Every positional scheme so far degrades badly past its training length. Can a model trained at 1K run at lengths it has never seen?",
       "how": "No positional embeddings at all. Subtract a penalty proportional to key-query distance from each attention score, with a different fixed slope per head. Nearby tokens are cheap to attend to; distant ones cost more; some heads are near-sighted, some far-sighted.",
       "visual": "Score matrix with a distance-gradient overlay darkening away from the diagonal; per-head slope selector; a perplexity-vs-length chart where ALiBi stays flat past training length while sinusoidal/RoPE curves blow up.",
       "pros": [
-        "Genuine extrapolation: train at 1K, run at much longer lengths with stable perplexity - the paper's title is the result.",
+        "Genuine, demonstrated extrapolation: trained on 1,024-token inputs, it extrapolates to 2,048 and matches the perplexity of a sinusoidal model trained at 2,048 (the paper's headline claim) - the title is the result.",
         "Zero parameters, trivially simple, faster to train than sinusoidal.",
         "Shipped in real models (BLOOM, MPT)."
       ],
@@ -435,7 +435,7 @@ window.MECHANISMS_DATA = {
       "dateSourceType": "arxiv-v1",
       "paper": "Extending Context Window of LLMs via Positional Interpolation (Chen et al., Meta)",
       "link": "https://arxiv.org/abs/2306.15595",
-      "problem": "LLaMA shipped at 2K context in a year when products wanted 32K. Retraining was unaffordable; RoPE extrapolation was broken.",
+      "problem": "LLaMA shipped at 2K context in a year when products wanted 32K. Retraining was unaffordable, and vanilla RoPE extrapolation was unreliable past the trained window.",
       "how": "Do not extrapolate - interpolate. Linearly rescale positions so the longer sequence maps into the trained range (position 4096 becomes 'position 2048'), then fine-tune briefly (~1000 steps) so the model adjusts to the denser spacing.",
       "visual": "A rotation dial being geared down: the same trained angle range now covers 2x the tokens; positions squeezing closer together on a number line.",
       "pros": [
@@ -455,9 +455,9 @@ window.MECHANISMS_DATA = {
       "name": "NTK-aware RoPE scaling",
       "family": "position",
       "era": "year-of-length",
-      "date": "2023-06-30",
+      "date": "2023-06-29",
       "dateSourceType": "reddit-post",
-      "dateNote": "FLAG: a Reddit post, not a paper - r/LocalLLaMA, u/bloc97 (Bowen Peng, later first author of YaRN), ~30 Jun 2023 (+/-1 day timezone). Corroborated by contemporaneous notes and GitHub issues. Four days after PI hit arXiv.",
+      "dateNote": "FLAG: a Reddit post, not a paper - r/LocalLLaMA, u/bloc97 (Bowen Peng, later first author of YaRN). Posted 29 Jun 2023 16:28 UTC (created_utc 1688026889, archived post metadata verified 2026-08-21). Two days after PI hit arXiv.",
       "paper": "Reddit: 'NTK-Aware Scaled RoPE allows LLaMA models to have extended (8k+) context size without any fine-tuning' (u/bloc97)",
       "link": "https://www.reddit.com/r/LocalLLaMA/comments/14lz7j5/ntkaware_scaled_rope_allows_llama_models_to_have/",
       "problem": "PI's uniform squeeze blurred the high-frequency dimensions that encode fine positional detail - and it needed fine-tuning at all.",
@@ -466,7 +466,7 @@ window.MECHANISMS_DATA = {
       "pros": [
         "Zero fine-tuning for useful extension - a free knob on every RoPE model.",
         "Preserves short-range resolution that PI damaged.",
-        "Quietly shipped everywhere: the rope_theta scaling in most open models is this idea. Also a timeline landmark: frontier research published as a Reddit post, four days after the competing arXiv paper."
+        "Quietly shipped everywhere: the rope_theta scaling in most open models is this idea. Also a timeline landmark: frontier research published as a Reddit post, two days after the competing arXiv paper."
       ],
       "cons": [
         "A heuristic with hand-waved theory (the NTK framing is loose); behavior at extreme ratios is unpredictable.",
@@ -653,7 +653,7 @@ window.MECHANISMS_DATA = {
       "era": "learned-selection",
       "date": "2025-09-11",
       "dateSourceType": "release",
-      "dateNote": "FLAG: not an arXiv paper. Date is the official Qwen3-Next-80B-A3B announcement (Alibaba Qwen on X, 11 Sep 2025 17:50 UTC, decoded from the post's snowflake ID; Hugging Face model cards and vLLM support landed the same day). Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.",
+      "dateNote": "FLAG: not an arXiv paper. Date is the official public announcement (Alibaba Qwen on X, 11 Sep 2025 17:50 UTC, decoded from the post's snowflake ID; vLLM support posted the same day). Artifact dates are distinguished deliberately: the Hugging Face repo was created 9 Sep 2025 per repo metadata, with pre-announcement visibility unknown. Later reports (e.g. Qwen3-Coder-Next, arXiv 2603.00729) document the same architecture but postdate the launch.",
       "paper": "Qwen3-Next-80B-A3B release (Alibaba Qwen) - hybrid Gated DeltaNet + gated full attention",
       "link": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
       "problem": "Every mechanism on this timeline is a trade-off: linear layers forget, exact layers cost. A lab shipping a frontier open model has to commit to one answer at scale.",

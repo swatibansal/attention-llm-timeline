@@ -228,6 +228,46 @@ body {
 .ov-dot:hover { stroke: #e6edf3; stroke-width: 2.5; }
 .ov-dot.filtered-out, .ov-stem.filtered-out { opacity: 0.08; pointer-events: none; }
 
+/* ---------- primer (standard attention, before the timeline) ---------- */
+
+.primer {
+  max-width: 1080px;
+  margin: 30px auto 0;
+  padding: 20px 24px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+.primer h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.primer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 860px) { .primer-grid { grid-template-columns: 1fr; } }
+.primer-item {
+  background: var(--bg-card-inner);
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.primer-item h3 {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.primer-item p { margin: 0; font-size: 0.87rem; color: var(--text-dim); }
+.primer-item strong, .primer-item em { color: var(--text); }
+.primer-close {
+  margin: 14px 2px 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.primer-note { font-size: 0.72rem; color: var(--text-faint); font-style: italic; }
+body.story-mode .primer { display: none; }
+
 /* ---------- timeline ---------- */
 
 .timeline {

@@ -54,7 +54,7 @@
     },
     "alibi": {
       "analogy": "No seat numbers at all. Just one rule of physics: the farther away a word is, the quieter it sounds. Different heads get different hearing - some near-sighted (only neighbors), some far-sighted (mild penalty).",
-      "example": "Because 'far = quieter' works the same at any length, a model trained on 1K tokens keeps behaving at 16K. The honest price: genuinely distant facts are structurally muffled - extrapolation was bought with a bias."
+      "example": "Because 'far = quieter' works the same at any length, a model trained on 1K tokens keeps behaving at 2K (the paper's demonstrated claim) and degrades gracefully beyond. The honest price: genuinely distant facts are structurally muffled - extrapolation was bought with a bias."
     },
     "flash-attention": {
       "analogy": "Not a new recipe - a better kitchen workflow. The old way walked to the pantry (slow big GPU memory) for every step. FlashAttention preps in small batches right at the counter (tiny fast on-chip memory) and never writes the giant intermediate table down at all. Same dish, exactly, 2-4x faster.",
@@ -70,7 +70,7 @@
     },
     "ntk-aware": {
       "analogy": "Smarter squeezing: instead of shrinking the whole photo, keep the faces sharp and stretch only the background. RoPE has fast dimensions (fine, local detail) and slow ones (coarse, global position) - stretch the slow ones, leave the fast ones alone.",
-      "example": "One line of code changing RoPE's base number - and it needs zero fine-tuning. It was posted on Reddit four days after Position Interpolation hit arXiv, and that rope_theta knob is now quietly inside most open models."
+      "example": "One line of code changing RoPE's base number - and it needs zero fine-tuning. It was posted on Reddit two days after Position Interpolation hit arXiv, and that rope_theta knob is now quietly inside most open models."
     },
     "yarn": {
       "analogy": "The tailored version of the same idea: measure each frequency band - leave the fast ones untouched, stretch the slow ones, sew a smooth ramp between, and adjust the attention 'temperature' for long sequences. The Reddit hack, formalized by its own author.",

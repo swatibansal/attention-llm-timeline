@@ -539,7 +539,7 @@ window.Visuals["ntk-aware"] = function (container) {
     });
   });
   c.appendChild(slider); c.appendChild(lbl);
-  V.caption(container, "One line of code: grow RoPE's base so slow frequencies stretch to cover more context while fast ones - the model's fine-detail ruler - stay nearly intact. Zero fine-tuning. Posted on Reddit, four days after PI hit arXiv.");
+  V.caption(container, "One line of code: grow RoPE's base so slow frequencies stretch to cover more context while fast ones - the model's fine-detail ruler - stay nearly intact. Zero fine-tuning. Posted on Reddit, two days after PI hit arXiv.");
 };
 
 /* ---------- 17. YaRN: three bands + ppl curves ---------- */

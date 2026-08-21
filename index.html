@@ -18,7 +18,7 @@
 
   <header class="hero">
     <h1>The Attention Timeline</h1>
-    <p class="thesis">Vanilla attention was never wrong - it was <em>expensive</em>. Every mechanism since June 2017 is someone looking at one of two bills (O(n²) compute, ever-growing KV memory) and paying less. Laid out strictly by launch date, the field visibly changes its mind - twice about memory, three times about position.</p>
+    <p class="thesis">Vanilla attention was never wrong - it was <em>expensive</em>. Every mechanism since June 2017 is someone looking at one of two bills - O(n²) attention compute, or the KV cache that autoregressive inference must keep in GPU memory - and paying less. Laid out strictly by launch date, the field visibly changes its mind - twice about memory, three times about position.</p>
     <div class="acts-strip" id="acts-strip" role="navigation" aria-label="Jump to an act"></div>
   </header>
 
@@ -37,6 +37,25 @@
       <h2 class="visually-hidden">Overview: 2014 to 2026</h2>
       <div id="overview-strip" class="overview-strip"></div>
       <p class="overview-hint">Each dot is a mechanism, colored by family. Shaded bands are the six acts. Click a dot to jump to its card.</p>
+    </section>
+
+    <section class="primer" aria-label="Standard attention primer">
+      <h2>Before the timeline: what attention is</h2>
+      <div class="primer-grid">
+        <div class="primer-item">
+          <h3>The mechanism</h3>
+          <p>Every token asks a question (its <strong>query</strong>), and every other token holds up a name tag (its <strong>key</strong>) and some content (its <strong>value</strong>). Query-key dot products score how well each pair matches; a <strong>softmax</strong> turns the scores into weights that sum to 1; the token's output is the weighted sum of the values. Multiple <strong>heads</strong> run this in parallel so different heads can track different relationships - grammar, names, position.</p>
+        </div>
+        <div class="primer-item">
+          <h3>Bill #1: compute</h3>
+          <p>Every token scoring every other token is an <strong>n×n</strong> table: 1K tokens is a million scores, 100K tokens is ten billion - per layer, per head. That quadratic growth is the compute bill, and it is paid at training and at inference.</p>
+        </div>
+        <div class="primer-item">
+          <h3>Bill #2: memory</h3>
+          <p>Generation is autoregressive: to produce each next token, the model re-reads the keys and values of <em>every</em> past token. Recomputing them would be absurd, so they are kept in GPU memory - the <strong>KV cache</strong>. It grows with context length, per layer, per head, per user, and exists only at inference: it is a <strong>serving cost</strong>, and at scale it is the dominant one.</p>
+        </div>
+      </div>
+      <p class="primer-close">That's standard attention: exact, parallel, and billed twice. Every card below is someone attacking one of those two bills. <span class="primer-note">This primer is explanatory UI copy - the verified content starts at Act I.</span></p>
     </section>
 
     <section id="timeline" class="timeline" aria-label="Chronological timeline of attention mechanisms"></section>
